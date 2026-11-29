@@ -1,0 +1,20 @@
+SCENARIO  Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+STEP  start the actual Interms CLI in a pseudo-terminal
+PASS  start the actual Interms CLI in a pseudo-terminal (0.03s)
+STEP  execute a command in the initial shell
+PASS  execute a command in the initial shell (0.02s)
+STEP  create a second shell with Ctrl+Space then a
+PASS  create a second shell with Ctrl+Space then a (0.12s)
+STEP  open and close the session list
+PASS  open and close the session list (0.03s)
+STEP  switch to the previous shell and verify output is retained
+PASS  switch to the previous shell and verify output is retained (0.02s)
+STEP  switch to the next shell and verify output is retained
+PASS  switch to the next shell and verify output is retained (0.02s)
+STEP  propagate a terminal resize to the active shell PTY
+PASS  propagate a terminal resize to the active shell PTY (0.02s)
+STEP  close the active shell and return to the first session
+PASS  close the active shell and return to the first session (0.14s)
+STEP  quit Interms and wait for its PTY process to exit
+PASS  quit Interms and wait for its PTY process to exit (0.12s)
+PASS      Interms interactive acceptance starts, switches, resizes, and closes shell sessions
