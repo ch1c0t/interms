@@ -6,4 +6,8 @@ task :build do
   sh 'shards build'
 end
 
+task :acceptance do
+  sh 'bundle exec scen'
+end
+
 task :default => [:bgem, :build]

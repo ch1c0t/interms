@@ -10,18 +10,18 @@ frontend works in a normal terminal, an SSH terminal, or a Tmux pane.
 
 ## Build
 
-```sh
+~~~sh
 bundle install
 shards install
 bundle exec rake
-```
+~~~
 
 ## Run
 
-```sh
+~~~sh
 ./bin/interms
 ./bin/interms --shell bash --name builder --cwd /mnt/shared
-```
+~~~
 
 Press **Ctrl+Space** to open the session command menu:
 
@@ -43,16 +43,16 @@ clears the display and replays its captured terminal byte stream.
 
 Add the shard to `shard.yml`:
 
-```yaml
+~~~yaml
 dependencies:
   interms:
     github: ch1c0t/interms
     branch: main
-```
+~~~
 
 Then use the library:
 
-```crystal
+~~~crystal
 require "interms"
 
 manager = Interms::Manager.new(rows: 40, columns: 120)
@@ -73,7 +73,7 @@ manager.select("builder")
 manager.write("pwd\n")
 manager.next_session
 manager.stop
-```
+~~~
 
 `Manager#add` creates a session. `Manager#start` starts all configured
 sessions; sessions added afterward start immediately. The manager owns session
@@ -86,6 +86,33 @@ application needs to manage a PTY session directly. Construct one with shell
 options, or wrap an existing `PTY::Session` and register it with
 `Manager#add(session)`. Access the underlying object through
 `Interms::Session#pty`.
+
+## Acceptance tests
+
+The end-to-end scenario uses [scen](https://github.com/ch1c0t/scen) from its
+`main` branch to drive the real `interms` executable inside an isolated Tmux
+pseudo-terminal. Ruby 3.4 or newer and Tmux are required.
+
+Run the scenario after building Interms:
+
+~~~sh
+bundle install
+shards install
+bundle exec rake
+bundle exec rake acceptance
+~~~
+
+To watch the TUI while the scenario runs:
+
+~~~sh
+bundle exec scen --show --step-delay 0.8
+~~~
+
+The scenario covers shell input/output, creating and listing sessions,
+switching between sessions, retaining inactive-session output, propagating a
+terminal resize to the active PTY, closing a session, and clean shutdown.
+Its source is `scen/interms.scen.rb`. CI runs this scenario alongside the
+Crystal specs.
 
 ## Current rendering model and limitations
 
@@ -118,8 +145,8 @@ substantial memory.
 
 Run specs with:
 
-```sh
+~~~sh
 bundle exec rake
 crystal spec
 bundle exec rspec
-```
+~~~
