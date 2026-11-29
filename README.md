@@ -1,27 +1,23 @@
 # interms
 
 A terminal session manager for Crystal. It runs multiple interactive shells
-through independent `PTY::Session` instances and lets you switch between them
+through independent PTY::Session instances and lets you switch between them
 with keyboard shortcuts.
 
-The same `Interms::Manager` API can be embedded in another Crystal
-application, or used through the standalone `interms` executable. The
+The same Interms::Manager API can be embedded in another Crystal
+application, or used through the standalone interms executable. The
 frontend works in a normal terminal, an SSH terminal, or a Tmux pane.
 
 ## Build
 
-```sh
-bundle install
-shards install
-bundle exec rake
-```
+    bundle install
+    shards install
+    bundle exec rake
 
 ## Run
 
-```sh
-./bin/interms
-./bin/interms --shell bash --name builder --cwd /mnt/shared
-```
+    ./bin/interms
+    ./bin/interms --shell bash --name builder --cwd /mnt/shared
 
 Press **Ctrl+Space** to open the session command menu:
 
@@ -41,51 +37,69 @@ clears the display and replays its captured terminal byte stream.
 
 ## Library
 
-Add the shard to `shard.yml`:
+Add the shard to shard.yml:
 
-```yaml
-dependencies:
-  interms:
-    github: ch1c0t/interms
-    branch: main
-```
+    dependencies:
+      interms:
+        github: ch1c0t/interms
+        branch: main
 
 Then use the library:
 
-```crystal
-require "interms"
+    require "interms"
 
-manager = Interms::Manager.new(rows: 40, columns: 120)
+    manager = Interms::Manager.new(rows: 40, columns: 120)
 
-manager.add("shell", shell: :bash, cwd: Dir.current)
-manager.add("builder", shell: :bash, cwd: "/mnt/shared/grml-live-build")
+    manager.add("shell", shell: :bash, cwd: Dir.current)
+    manager.add("builder", shell: :bash, cwd: "/mnt/shared/grml-live-build")
 
-# Or register a PTY::Session that the application configured itself.
-pty = PTY::Session.new(:bash, rows: 40, columns: 120, cwd: Dir.current)
-manager.add("custom", pty)
+    # Or register a PTY::Session that the application configured itself.
+    pty = PTY::Session.new(:bash, rows: 40, columns: 120, cwd: Dir.current)
+    manager.add("custom", pty)
 
-manager.on_output do |session, chunk|
-  # Receive output from any session.
-end
+    manager.on_output do |session, chunk|
+      # Receive output from any session.
+    end
 
-manager.start
-manager.select("builder")
-manager.write("pwd\n")
-manager.next_session
-manager.stop
-```
+    manager.start
+    manager.select("builder")
+    manager.write("pwd\n")
+    manager.next_session
+    manager.stop
 
-`Manager#add` creates a session. `Manager#start` starts all configured
+Manager#add creates a session. Manager#start starts all configured
 sessions; sessions added afterward start immediately. The manager owns session
-lifecycle and forwards input to the active session. `on_output` receives
-(`Session, String`) pairs from the corresponding session's PTY reader fiber.
-Use `on_switch` to observe active-session changes.
+lifecycle and forwards input to the active session. on_output receives
+(Session, String) pairs from the corresponding session's PTY reader fiber.
+Use on_switch to observe active-session changes.
 
-The lower-level `Interms::Session` abstraction is also public when an
+The lower-level Interms::Session abstraction is also public when an
 application needs to manage a PTY session directly. Construct one with shell
-options, or wrap an existing `PTY::Session` and register it with
-`Manager#add(session)`. Access the underlying object through
-`Interms::Session#pty`.
+options, or wrap an existing PTY::Session and register it with
+Manager#add(session). Access the underlying object through
+Interms::Session#pty.
+
+## Acceptance tests
+
+The end-to-end scenarios use scen from its main branch to drive the real
+interms executable inside isolated Tmux pseudo-terminals. Ruby 3.4 or newer
+and Tmux are required.
+
+Build the executable and run the acceptance suite:
+
+    bundle install
+    shards install
+    bundle exec rake
+    bundle exec rake acceptance
+
+To watch the TUI while the scenario runs:
+
+    bundle exec scen --show --step-delay 0.8
+
+The scenario exercises starting Interms, shell input/output, creating a
+session, listing and switching sessions, retained output, PTY resize
+propagation, closing a session, and clean shutdown. Its source is
+scen/interms.scen.rb.
 
 ## Current rendering model and limitations
 
@@ -107,19 +121,17 @@ substantial memory.
 
 ## Design
 
-- `Interms::Manager` owns a registry of named `Interms::Session` objects.
-- Each `Interms::Session` owns one `PTY::Session` and an interactive child
+- Interms::Manager owns a registry of named Interms::Session objects.
+- Each Interms::Session owns one PTY::Session and an interactive child
   shell. Input is written to that PTY, and output is captured through the
   PTY session's streaming callback.
-- `Interms::Frontend` owns the outer terminal's raw mode, hotkeys, display,
+- Interms::Frontend owns the outer terminal's raw mode, hotkeys, display,
   and resize detection. It does not own the sessions.
 - The library can be used without loading or starting the interactive
   frontend.
 
 Run specs with:
 
-```sh
-bundle exec rake
-crystal spec
-bundle exec rspec
-```
+    bundle exec rake
+    crystal spec
+    bundle exec rspec
