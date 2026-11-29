@@ -1,0 +1,19 @@
+SCENARIO  Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+STEP  start the actual Interms CLI in a pseudo-terminal
+FAIL  start the actual Interms CLI in a pseudo-terminal (0.03s): Could not attach to Tmux session interms
+FAIL      Interms interactive acceptance starts, switches, resizes, and closes shell sessions: Could not attach to Tmux session interms
+
+Failure: Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+Scen::TUI::Error: Could not attach to Tmux session interms
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/server.rb:132:in 'block in Scen::TUI::Server#wait_for_client'
+  <internal:kernel>:168:in 'Kernel#loop'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/server.rb:123:in 'Scen::TUI::Server#wait_for_client'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/server.rb:116:in 'Scen::TUI::Server#attach'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/server.rb:46:in 'Scen::TUI::Server#focus'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/server.rb:37:in 'Scen::TUI::Server#create_session'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/tui/session.rb:34:in 'Scen::TUI::Session#start'
+  /home/om/sources/crystal/interms/scen/interms.scen.rb:9:in 'block (3 levels) in <top (required)>'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/rspec/executor.rb:15:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/rspec/executor.rb:15:in 'block in Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/rspec/executor.rb:11:in 'Array#each'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-8940abad4bd3/lib/scen/rspec/executor.rb:11:in 'Scen::RSpec::Executor#run'
