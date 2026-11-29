@@ -6,6 +6,14 @@ GIT
     bgem (0.2.2)
       string-indent (~> 0.0.1)
 
+GIT
+  remote: https://github.com/ch1c0t/scen.git
+  revision: 8940abad4bd3a15270ccc67e8fd6e3225772c39c
+  branch: main
+  specs:
+    scen (0.1.0)
+      rspec (>= 3.12, < 4)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -34,6 +42,7 @@ DEPENDENCIES
   bgem!
   rake
   rspec
+  scen!
 
 BUNDLED WITH
    2.7.1
