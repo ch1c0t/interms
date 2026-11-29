@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "test/**"]
+  pull_request:
+
+jobs:
+  specs-and-acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: "1.22"
+
+      - name: Set up Ruby and install gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Install Tmux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tmux
+
+      - name: Install Crystal dependencies
+        run: shards install
+
+      - name: Build Interms
+        run: bundle exec rake
+
+      - name: Run Crystal specs
+        run: crystal spec
+
+      - name: Run scen acceptance scenarios
+        run: bundle exec rake acceptance
