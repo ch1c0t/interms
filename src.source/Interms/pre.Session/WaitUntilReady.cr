@@ -6,7 +6,9 @@ private def wait_until_ready : Nil
     if current == :failed || current == :exited || current == :stopped
       raise "Session '#{@name}' failed to start: #{error || current}"
     end
-    raise "Timed out waiting for the interactive shell prompt in '#{@name}'" if Time.instant >= deadline
+    if Time.instant >= deadline
+      raise "Timed out waiting for the interactive shell prompt in '#{@name}'; PTY output: #{@pty.output.inspect}"
+    end
     sleep 10.milliseconds
   end
 end
