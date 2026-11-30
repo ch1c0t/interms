@@ -682,49 +682,92 @@ module Interms
         cleanup_startup_paths
       end
     end
-    
-    private def receive_output(chunk : String, callback : Proc(Session, String, Nil)) : Nil
-      emitted = ""
-    
-      @mutex.synchronize do
-        @pending += chunk
-    
-        unless @ready
-          if index = @pending.index(@prompt_marker)
-            emitted = @pending.byte_slice(index, @pending.bytesize - index) || ""
-            @pending = ""
-            @ready = true
-            @state = :running
-          else
-            keep = @prompt_marker.bytesize - 1
-            if keep > 0 && @pending.bytesize > keep
-              @pending = @pending.byte_slice(@pending.bytesize - keep, keep) || ""
-            end
-          end
-        else
-          if index = @pending.index(@exit_marker)
-            emitted = @pending.byte_slice(0, index) || ""
-            @pending = ""
-            @shell_finished = true
-          else
-            suffix_bytes = matching_exit_marker_prefix
-            safe_bytes = @pending.bytesize - suffix_bytes
-            if safe_bytes > 0
-              emitted = @pending.byte_slice(0, safe_bytes) || ""
-              @pending = @pending.byte_slice(safe_bytes, @pending.bytesize - safe_bytes) || ""
-            end
-          end
-        end
-    
-        @output.write(emitted.to_slice) unless emitted.empty?
-      end
-    
-      callback.call(self, emitted) unless emitted.empty?
     end
     
+    module Running
+      def running? : Bool
+        state == :running
+      end
+    end
+  
+    module ShellQuoter
+      private def shell_quote(value : String) : String
+        "'" + value.gsub("'", "'\\''") + "'"
+      end
+      
+      private def shell_literal(value : String) : String
+        split = value.bytesize // 2
+        first = value.byte_slice(0, split) || ""
+        second = value.byte_slice(split, value.bytesize - split) || ""
+        "#{shell_quote(first)}#{shell_quote(second)}"
+      end
+    end
+    
+    module StartSession
+      def start(on_output : Proc(Session, String, Nil)? = nil) : self
+        current = state
+        return self if current == :running
+        raise "Cannot start session '#{@name}' from state #{current}" unless current == :created
+        @mutex.synchronize { @state = :starting }
+        begin
+          @pty.start
+          @pty.write("stty -echo\n")
+          callback = on_output || ->(_session : Session, _chunk : String) { }
+          spawn { run_interactive_shell(callback) }
+          wait_until_ready
+          self
+        rescue ex
+      @mutex.synchronize do
+            @state = :failed
+            @error = ex.message || ex.class.name
+          end
+          @pty.terminate if @pty.started?
+          raise ex
+        end
+      end
+    end
+    
+    module StateAccessor
+      def state : Symbol
+        @mutex.synchronize { @state }
+            end
+          end
+  
+    module StopSession
+      def stop : Nil
+        should_terminate = @mutex.synchronize do
+          case @state
+          when :stopped
+            false
+          when :created
+            @state = :stopped
+            false
+        else
+            @stopping = true
+            @state = :stopping
+            true
+            end
+          end
+        return unless should_terminate
+        begin
+          @pty.terminate if @pty.started?
+        ensure
+          @mutex.synchronize { @state = :stopped }
+        end
+        end
+      end
+    
+    module ValidateName
+      private def validate_name : Nil
+        unless @name.matches?(/\A[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}\z/)
+          raise ArgumentError.new("Invalid session name: #{@name.inspect}")
+        end
+      end
+    end
+    
+    module WaitUntilReady
     private def wait_until_ready : Nil
       deadline = Time.instant + 10.seconds
-    
       loop do
         current = state
         return if current == :running
@@ -732,23 +775,74 @@ module Interms
         if current == :failed || current == :exited || current == :stopped
           raise "Session '#{@name}' failed to start: #{error || current}"
         end
-    
-        if Time.instant >= deadline
-          raise "Timed out waiting for the interactive shell prompt in '#{@name}'"
-        end
-    
+          raise "Timed out waiting for the interactive shell prompt in '#{@name}'" if Time.instant >= deadline
         sleep 10.milliseconds
       end
     end
-    
-    private def matching_exit_marker_prefix : Int32
-      maximum = {@pending.bytesize, @exit_marker.bytesize - 1}.min
-      maximum.downto(1) do |length|
-        suffix = @pending.byte_slice(@pending.bytesize - length, length)
-        prefix = @exit_marker.byte_slice(0, length)
-        return length if suffix == prefix
       end
-      0
+  
+    module WriteToSession
+      def write(data : String) : Nil
+        raise "Session '#{@name}' is not running (state: #{state})" unless running?
+        @pty.write(data)
+      end
+    end
+  
+    module ZZSessionMethods
+      include ValidateName
+      include PtyAccessor
+      include StateAccessor
+      include Running
+      include ExitCodeAccessor
+      include ErrorAccessor
+      include OutputAccessor
+      include StartSession
+      include WriteToSession
+      include ResizeSession
+      include StopSession
+      include InteractiveCommandBuilder
+      include InteractiveShellCommandBuilder
+      include CleanupStartupPaths
+      include ShellQuoter
+      include RunInteractiveShell
+      include ReceiveOutput
+      include WaitUntilReady
+    end
+  
+    getter name : String
+    @mutex = Sync::Mutex.new
+    @state : Symbol = :created
+    @exit_code : Int32? = nil
+    @error : String? = nil
+    @output = IO::Memory.new
+    @stopping = false
+    @startup_paths = [] of String
+    
+    include ZZSessionMethods
+    
+    def initialize(@name : String, shell : String | Symbol = :sh,
+                    @rows : Int32 = 24, @columns : Int32 = 80,
+                    cwd : String? = nil,
+                    environment : Hash(String, String) = {} of String => String)
+      validate_name
+      raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
+      @shell_command = shell.to_s
+      pty_environment = environment.dup
+      pty_environment["PS1"] = "$ "
+      @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
+      @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+      @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+      @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
+    end
+    
+    def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)
+      validate_name
+      @rows, @columns = @pty.rows, @pty.columns
+      raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
+      @shell_command = interactive_shell.to_s
+      @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+      @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+      @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
     end
   end
 
