@@ -446,15 +446,15 @@ module Interms
           take_pending(index + @prompt_marker.bytesize)
           @ready = true
         elsif @pending.includes?(@exit_marker)
-    @pending = ""
+          @pending = ""
           @finished = true
         else
           retain_possible_marker
-    end
+        end
         @ready
+      end
     end
-    end
-    
+  
     module DrainPending
       def drain_pending : String
         String.build do |output|
@@ -475,17 +475,17 @@ module Interms
               break
             end
           end
+        end
       end
     end
-    end
-    
+  
     module EmitSafePrefix
       private def emit_safe_prefix(output : IO) : Nil
         safe_bytes = @pending.bytesize - matching_marker_prefix
         output << take_pending(safe_bytes) if safe_bytes > 0
       end
     end
-    
+  
     module Feed
       def feed(chunk : String) : String
         return "" if @finished
@@ -495,13 +495,13 @@ module Interms
         (was_ready ? "" : "$ ") + drain_pending
       end
     end
-    
+  
     module Finished
       def finished? : Bool
         @finished
       end
     end
-    
+  
     module MatchingMarkerPrefix
       private def matching_marker_prefix : Int32
         marker_limit = {@prompt_marker.bytesize - 1, @exit_marker.bytesize - 1}.max
@@ -514,19 +514,19 @@ module Interms
         0
       end
     end
-    
+  
     module Ready
       def ready? : Bool
         @ready
       end
-      end
-    
+    end
+  
     module RetainPossibleMarker
       private def retain_possible_marker : Nil
         take_pending(@pending.bytesize - matching_marker_prefix)
       end
     end
-    
+  
     module TakePending
       private def take_pending(length : Int32) : String
         value = @pending.byte_slice(0, length) || ""
@@ -534,7 +534,7 @@ module Interms
         value
       end
     end
-    
+  
     module ZZSentinelFilterMethods
       include Ready
       include Finished
@@ -546,7 +546,7 @@ module Interms
       include RetainPossibleMarker
       include EmitSafePrefix
     end
-    
+  
     @prompt_marker : String
     @exit_marker : String
     @pending = ""
@@ -555,8 +555,8 @@ module Interms
     include ZZSentinelFilterMethods
     def initialize(@prompt_marker : String, @exit_marker : String)
     end
-        end
-    
+  end
+
   class Session
     module CleanupStartupPaths
       private def cleanup_startup_paths : Nil
@@ -565,77 +565,77 @@ module Interms
             [".zshenv", ".zshrc"].each do |name|
               child = File.join(path, name)
               File.delete(child) if File.file?(child)
-        end
+            end
             Dir.delete(path)
           elsif File.exists?(path)
             File.delete(path)
-      end
+          end
         rescue
           # Session teardown must not be blocked by temporary startup-file cleanup.
-    end
+        end
         @startup_paths.clear
+      end
     end
-    end
-    
+  
     module ErrorAccessor
       def error : String?
         @mutex.synchronize { @error }
-        end
       end
-    
+    end
+  
     module ExitCodeAccessor
       def exit_code : Int32?
         @mutex.synchronize { @exit_code }
       end
     end
-    
+  
     module InteractiveCommandBuilder
-    private def interactive_command : String
+      private def interactive_command : String
         prompt_literal = shell_literal(@prompt_marker)
         exit_literal = shell_literal(@exit_marker)
         "stty echo; INTERMS_PROMPT_MARKER=#{prompt_literal}; INTERMS_EXIT_MARKER=#{exit_literal}; export INTERMS_PROMPT_MARKER INTERMS_EXIT_MARKER; PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' \"$INTERMS_EXIT_MARKER\"; exit \"$shell_status\""
       end
     end
-    
+  
     module InteractiveShellCommandBuilder
-    private def interactive_shell_command : String
-      case File.basename(@shell_command)
-      when "bash"
-        rc_path = File.join(Dir.tempdir, "interms-bash-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}.rc")
+      private def interactive_shell_command : String
+        case File.basename(@shell_command)
+        when "bash"
+          rc_path = File.join(Dir.tempdir, "interms-bash-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}.rc")
           File.write(rc_path, "if [ -r \"$HOME/.bashrc\" ]; then . \"$HOME/.bashrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\nexport PS1\n")
-        @startup_paths << rc_path
-        "#{shell_quote(@shell_command)} --rcfile #{shell_quote(rc_path)} -i"
-      when "zsh"
-        rc_directory = File.join(Dir.tempdir, "interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
-        Dir.mkdir(rc_directory)
-        zshenv = "if [ -r \"$HOME/.zshenv\" ]; then source \"$HOME/.zshenv\"; fi\nZDOTDIR='#{rc_directory}'; export ZDOTDIR\n"
+          @startup_paths << rc_path
+          "#{shell_quote(@shell_command)} --rcfile #{shell_quote(rc_path)} -i"
+        when "zsh"
+          rc_directory = File.join(Dir.tempdir, "interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
+          Dir.mkdir(rc_directory)
+          zshenv = "if [ -r \"$HOME/.zshenv\" ]; then source \"$HOME/.zshenv\"; fi\nZDOTDIR='#{rc_directory}'; export ZDOTDIR\n"
           zshrc = "ZDOTDIR=\"$HOME\"; export ZDOTDIR\nif [ -r \"$HOME/.zshrc\" ]; then source \"$HOME/.zshrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\n"
-        File.write(File.join(rc_directory, ".zshenv"), zshenv)
-        File.write(File.join(rc_directory, ".zshrc"), zshrc)
-        @startup_paths << rc_directory
-        "ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell_command)} -i"
-      when "fish"
+          File.write(File.join(rc_directory, ".zshenv"), zshenv)
+          File.write(File.join(rc_directory, ".zshrc"), zshrc)
+          @startup_paths << rc_directory
+          "ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell_command)} -i"
+        when "fish"
           init_command = "function fish_prompt; printf '%s' \"$INTERMS_PROMPT_MARKER\"; end"
-        "#{shell_quote(@shell_command)} --no-config -i -C #{shell_quote(init_command)}"
-      else
-        "#{shell_quote(@shell_command)} -i"
+          "#{shell_quote(@shell_command)} --no-config -i -C #{shell_quote(init_command)}"
+        else
+          "#{shell_quote(@shell_command)} -i"
+        end
       end
     end
-    end
-    
+  
     module OutputAccessor
       # Display output with internal sentinels removed and prompts rendered as "$ ".
       def output : String
         @mutex.synchronize { @output.to_s }
-          end
-        end
+      end
+    end
   
     module PtyAccessor
       def pty : PTY::Session
         @pty
       end
     end
-    
+  
     module ReceiveOutput
       private def receive_output(chunk : String, callback : Proc(Session, String, Nil)) : Nil
         emitted = @mutex.synchronize do
@@ -647,7 +647,7 @@ module Interms
         callback.call(self, emitted) unless emitted.empty?
       end
     end
-    
+  
     module ResizeSession
       def resize(rows : Int32, columns : Int32) : Nil
         raise ArgumentError.new("Rows and columns must be positive") if rows <= 0 || columns <= 0
@@ -657,33 +657,33 @@ module Interms
         @pty.columns = columns
         @pty.resize(rows, columns) if @pty.started?
       end
-        end
-    
+    end
+  
     module RunInteractiveShell
       private def run_interactive_shell(callback : Proc(Session, String, Nil)) : Nil
         begin
           result = @pty.run(interactive_command) { |chunk| receive_output(chunk, callback) }
-        @mutex.synchronize do
-          @exit_code = result.status
-          unless @stopping
+          @mutex.synchronize do
+            @exit_code = result.status
+            unless @stopping
               finished = @output_filter.finished?
               @state = finished ? :exited : :failed
               @error ||= "Interactive shell ended before its exit marker was received" unless finished
+            end
           end
-        end
-      rescue ex
-        @mutex.synchronize do
-          unless @stopping
-            @state = :failed
-            @error = ex.message || ex.class.name
+        rescue ex
+          @mutex.synchronize do
+            unless @stopping
+              @state = :failed
+              @error = ex.message || ex.class.name
+            end
           end
+        ensure
+          cleanup_startup_paths
         end
-      ensure
-        cleanup_startup_paths
       end
     end
-    end
-    
+  
     module Running
       def running? : Bool
         state == :running
@@ -702,7 +702,7 @@ module Interms
         "#{shell_quote(first)}#{shell_quote(second)}"
       end
     end
-    
+  
     module StartSession
       def start(on_output : Proc(Session, String, Nil)? = nil) : self
         current = state
@@ -717,7 +717,7 @@ module Interms
           wait_until_ready
           self
         rescue ex
-      @mutex.synchronize do
+          @mutex.synchronize do
             @state = :failed
             @error = ex.message || ex.class.name
           end
@@ -726,12 +726,12 @@ module Interms
         end
       end
     end
-    
+  
     module StateAccessor
       def state : Symbol
         @mutex.synchronize { @state }
-            end
-          end
+      end
+    end
   
     module StopSession
       def stop : Nil
@@ -742,21 +742,21 @@ module Interms
           when :created
             @state = :stopped
             false
-        else
+          else
             @stopping = true
             @state = :stopping
             true
-            end
           end
+        end
         return unless should_terminate
         begin
           @pty.terminate if @pty.started?
         ensure
           @mutex.synchronize { @state = :stopped }
         end
-        end
       end
-    
+    end
+  
     module ValidateName
       private def validate_name : Nil
         unless @name.matches?(/\A[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}\z/)
@@ -764,22 +764,21 @@ module Interms
         end
       end
     end
-    
+  
     module WaitUntilReady
-    private def wait_until_ready : Nil
-      deadline = Time.instant + 10.seconds
-      loop do
-        current = state
-        return if current == :running
-    
-        if current == :failed || current == :exited || current == :stopped
-          raise "Session '#{@name}' failed to start: #{error || current}"
-        end
+      private def wait_until_ready : Nil
+        deadline = Time.instant + 10.seconds
+        loop do
+          current = state
+          return if current == :running
+          if current == :failed || current == :exited || current == :stopped
+            raise "Session '#{@name}' failed to start: #{error || current}"
+          end
           raise "Timed out waiting for the interactive shell prompt in '#{@name}'" if Time.instant >= deadline
-        sleep 10.milliseconds
+          sleep 10.milliseconds
+        end
       end
     end
-      end
   
     module WriteToSession
       def write(data : String) : Nil
