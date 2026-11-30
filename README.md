@@ -31,7 +31,7 @@ Press **Ctrl+Space** to open the session command menu:
 | Ctrl+Space, 1–9 | Switch directly to a session |
 | Ctrl+Space, n | Select the next session |
 | Ctrl+Space, p | Select the previous session |
-| Ctrl+Space, a | Add a new shell session |
+| Ctrl+Space, c | Create a new shell session |
 | Ctrl+Space, x | Close the active session |
 | Ctrl+Space, q | Exit interms |
 
