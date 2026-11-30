@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "open3"
 require "tmpdir"
 require "scen/rspec"
 
@@ -92,6 +93,10 @@ RSpec.describe "Interms interactive acceptance" do
         zle -N interms_test_widget
         bindkey '\em' interms_test_widget
       ZSH
+      @compaudit = Open3.capture3(
+        {"HOME" => @zsh_home, "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config")},
+        "zsh", "-fc", "autoload -Uz compaudit; compaudit"
+      ).first
     end
 
     step "start Interms with Zsh and inspect its ZLE binding" do
@@ -108,7 +113,7 @@ RSpec.describe "Interms interactive acceptance" do
         @terminal.expect_visible("$ ", timeout: 10)
       rescue Scen::TUI::ExpectationError => error
         stderr = File.file?(@stderr_log) ? File.read(@stderr_log) : "(stderr file missing)"
-        raise "#{error.message}\nInterms stderr:\n#{stderr}"
+        raise "#{error.message}\nInterms stderr:\n#{stderr}\ncompaudit:\n#{@compaudit}"
       end
       @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs '\em'})
       @terminal.expect_visible("INTERMS_ZSH_VERSION=", "INTERMS_USER_ZDOTDIR=#{File.join(@zsh_home, ".config", "zsh")}", "interms_test_widget")
