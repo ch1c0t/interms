@@ -12,7 +12,9 @@ def initialize(
   pty_environment = environment.dup
   pty_environment["PS1"] = "$ "
   @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
-  initialize_markers
+  @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+  @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+  @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
 end
 
 def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)
@@ -21,5 +23,7 @@ def initialize(@name : String, @pty : PTY::Session, interactive_shell : String |
   @columns = @pty.columns
   raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
   @shell_command = interactive_shell.is_a?(Symbol) ? interactive_shell.to_s : interactive_shell
-  initialize_markers
+  @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+  @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+  @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
 end

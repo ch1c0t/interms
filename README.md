@@ -18,7 +18,7 @@ bundle exec rake
 
 ## Run
 
-~~~
+~~~sh
 ./bin/interms
 ./bin/interms --shell bash --name builder --cwd /mnt/shared
 ~~~
@@ -43,7 +43,7 @@ clears the display and replays its captured terminal byte stream.
 
 Add the shard to `shard.yml`:
 
-~~~
+~~~yaml
 dependencies:
   interms:
     github: ch1c0t/interms
@@ -97,7 +97,7 @@ pseudo-terminal. Ruby 3.4 or newer and Tmux are required.
 
 Run the scenario after building Interms:
 
-~~~
+~~~sh
 bundle install
 shards install
 bundle exec rake
@@ -106,7 +106,7 @@ bundle exec rake acceptance
 
 To watch the TUI while the scenario runs:
 
-~~~
+~~~sh
 bundle exec scen --show --step-delay 0.8
 ~~~
 
@@ -148,7 +148,7 @@ substantial memory.
 
 Run specs with:
 
-~~~
+~~~sh
 bundle exec rake
 crystal spec
 bundle exec rspec
