@@ -819,7 +819,7 @@ module Interms
       end
     end
   
-    module ZshShellCommand
+    module ZShellCommand
       private def zsh_shell_command : String
         rc_directory = File.join(Dir.tempdir, "interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
         Dir.mkdir(rc_directory)
@@ -830,7 +830,7 @@ module Interms
       end
     end
 
-    module ZshStartupEnv
+    module ZStartupEnv
       private def zsh_startup_env(rc_directory : String) : String
         "INTERMS_INITIAL_ZDOTDIR=\"${INTERMS_INITIAL_ZDOTDIR:-$HOME}\"; " +
           "ZDOTDIR=\"$INTERMS_INITIAL_ZDOTDIR\"; export ZDOTDIR\n" +
@@ -841,7 +841,7 @@ module Interms
       end
     end
 
-    module ZshStartupRc
+    module ZStartupRc
       private def zsh_startup_rc : String
         "ZDOTDIR=\"$INTERMS_USER_ZDOTDIR\"; export ZDOTDIR\n" +
           "if [ -r \"$ZDOTDIR/.zshrc\" ]; then source \"$ZDOTDIR/.zshrc\"; fi\n" +
@@ -863,9 +863,9 @@ module Interms
       include StopSession
       include InteractiveCommandBuilder
       include InteractiveShellCommandBuilder
-      include ZshShellCommand
-      include ZshStartupEnv
-      include ZshStartupRc
+      include ZShellCommand
+      include ZStartupEnv
+      include ZStartupRc
       include CleanupStartupPaths
       include ShellQuoter
       include RunInteractiveShell
