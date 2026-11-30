@@ -1,0 +1,27 @@
+module Initialize
+  def initialize(
+    @name : String,
+    shell : String | Symbol = :sh,
+    @rows : Int32 = 24,
+    @columns : Int32 = 80,
+    cwd : String? = nil,
+    environment : Hash(String, String) = {} of String => String
+  )
+    validate_name
+    raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
+    @shell_command = shell.is_a?(Symbol) ? shell.to_s : shell
+    pty_environment = environment.dup
+    pty_environment["PS1"] = "$ "
+    @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
+    initialize_markers
+  end
+
+  def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)
+    validate_name
+    @rows = @pty.rows
+    @columns = @pty.columns
+    raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
+    @shell_command = interactive_shell.is_a?(Symbol) ? interactive_shell.to_s : interactive_shell
+    initialize_markers
+  end
+end

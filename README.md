@@ -18,7 +18,7 @@ bundle exec rake
 
 ## Run
 
-~~~sh
+~~~
 ./bin/interms
 ./bin/interms --shell bash --name builder --cwd /mnt/shared
 ~~~
@@ -43,7 +43,7 @@ clears the display and replays its captured terminal byte stream.
 
 Add the shard to `shard.yml`:
 
-~~~yaml
+~~~
 dependencies:
   interms:
     github: ch1c0t/interms
@@ -65,7 +65,7 @@ pty = PTY::Session.new(:bash, rows: 40, columns: 120, cwd: Dir.current)
 manager.add("custom", pty)
 
 manager.on_output do |session, chunk|
-  # Receive output from any session.
+  # Receive sanitized display output from any session.
 end
 
 manager.start
@@ -79,7 +79,9 @@ manager.stop
 sessions; sessions added afterward start immediately. The manager owns session
 lifecycle and forwards input to the active session. `on_output` receives
 (`Session, String`) pairs from the corresponding session's PTY reader fiber.
-Use `on_switch` to observe active-session changes.
+Internal prompt and exit markers are removed before callbacks and transcript
+storage, and each prompt is displayed as `$ `. Use `on_switch` to observe
+active-session changes.
 
 The lower-level `Interms::Session` abstraction is also public when an
 application needs to manage a PTY session directly. Construct one with shell
@@ -95,7 +97,7 @@ pseudo-terminal. Ruby 3.4 or newer and Tmux are required.
 
 Run the scenario after building Interms:
 
-~~~sh
+~~~
 bundle install
 shards install
 bundle exec rake
@@ -104,7 +106,7 @@ bundle exec rake acceptance
 
 To watch the TUI while the scenario runs:
 
-~~~sh
+~~~
 bundle exec scen --show --step-delay 0.8
 ~~~
 
@@ -116,7 +118,8 @@ Crystal specs.
 
 ## Current rendering model and limitations
 
-Each session owns an independent PTY process and retains its raw output bytes.
+Each session owns an independent PTY process and retains its output stream
+with internal control markers removed and prompts rendered as `$ `.
 The initial frontend is a **pass-through terminal with transcript replay**:
 it forwards the active session's bytes to the outer terminal and replays a
 session's captured stream when switching back to it. This preserves ordinary
@@ -145,7 +148,7 @@ substantial memory.
 
 Run specs with:
 
-~~~sh
+~~~
 bundle exec rake
 crystal spec
 bundle exec rspec

@@ -1,0 +1,22 @@
+module SessionMethods
+  include Initialize
+  include InitializeMarkers
+  include ValidateName
+  include PtyAccessor
+  include StateAccessor
+  include Running
+  include ExitCodeAccessor
+  include ErrorAccessor
+  include OutputAccessor
+  include StartSession
+  include WriteToSession
+  include ResizeSession
+  include StopSession
+  include InteractiveCommandBuilder
+  include InteractiveShellCommandBuilder
+  include CleanupStartupPaths
+  include ShellQuoter
+  include RunInteractiveShell
+  include ReceiveOutput
+  include WaitUntilReady
+end
