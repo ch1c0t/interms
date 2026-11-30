@@ -1,5 +1,5 @@
 private def interactive_command : String
-  prompt = @prompt_marker
-  exit_marker = @exit_marker
-  "stty echo; PS1='#{prompt}'; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' '#{exit_marker}'; exit \"$shell_status\""
+  prompt_literal = shell_literal(@prompt_marker)
+  exit_literal = shell_literal(@exit_marker)
+  "stty echo; INTERMS_PROMPT_MARKER=#{prompt_literal}; INTERMS_EXIT_MARKER=#{exit_literal}; export INTERMS_PROMPT_MARKER INTERMS_EXIT_MARKER; PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' \"$INTERMS_EXIT_MARKER\"; exit \"$shell_status\""
 end
