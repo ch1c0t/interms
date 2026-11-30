@@ -11,9 +11,9 @@ include ResizeSession
 include StopSession
 include InteractiveCommandBuilder
 include InteractiveShellCommandBuilder
-include ZshShellCommand
-include ZshStartupEnv
-include ZshStartupRc
+include ZShellCommand
+include ZStartupEnv
+include ZStartupRc
 include CleanupStartupPaths
 include ShellQuoter
 include RunInteractiveShell
