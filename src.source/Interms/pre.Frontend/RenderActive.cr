@@ -1,0 +1,9 @@
+private def render_active : Nil
+  clear_screen
+  if session = @manager.active_session
+    STDOUT.print(session.output)
+  else
+    @writer.write_line("No active sessions. Press Ctrl+Space, a to add a shell or Ctrl+Space, q to quit.")
+  end
+  STDOUT.flush
+end
