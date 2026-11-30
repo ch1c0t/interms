@@ -21,9 +21,21 @@ RSpec.describe "Interms interactive acceptance" do
       @terminal.expect_visible("INTERMS_SECOND_SESSION")
     end
 
-    step "open and close the session list" do
+    step "open the session list and verify aligned rows" do
       @terminal.press("C-Space", "l")
       @terminal.expect_visible("AVAILABLE SESSIONS", "shell", "shell-2")
+      screen = @terminal.screen
+      expect(screen).to match(/^AVAILABLE SESSIONS\s*$/)
+      expect(screen).to match(/^\s+\*?\s*1  shell\s+RUNNING\s*$/)
+      expect(screen).to match(/^\s+\*?\s*2  shell-2\s+RUNNING\s*$/)
+      expect(screen).to match(/^Press 1–9 to select, or Escape to return\.\s*$/)
+      @terminal.press("Escape")
+      @terminal.expect_visible("INTERMS_SECOND_SESSION")
+    end
+
+    step "open and close the help screen" do
+      @terminal.press("C-Space", "?")
+      @terminal.expect_visible("INTERMS HOTKEYS", "Ctrl+Space, l")
       @terminal.press("Escape")
       @terminal.expect_visible("INTERMS_SECOND_SESSION")
     end
