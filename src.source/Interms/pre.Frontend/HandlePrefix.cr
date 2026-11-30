@@ -8,7 +8,7 @@ private def handle_prefix : Nil
     @manager.next_session
   when 'p'.ord
     @manager.previous_session
-  when 'a'.ord
+  when 'c'.ord
     add_shell
   when 'x'.ord
     close_active

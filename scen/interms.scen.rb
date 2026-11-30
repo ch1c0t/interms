@@ -15,8 +15,8 @@ RSpec.describe "Interms interactive acceptance" do
       @terminal.expect_visible("INTERMS_FIRST_SESSION")
     end
 
-    step "create a second shell with Ctrl+Space then a" do
-      @terminal.press("C-Space", "a")
+    step "create a second shell with Ctrl+Space then c" do
+      @terminal.press("C-Space", "c")
       @terminal.submit("printf 'INTERMS_SECOND_SESSION\\n'")
       @terminal.expect_visible("INTERMS_SECOND_SESSION")
     end
@@ -35,7 +35,7 @@ RSpec.describe "Interms interactive acceptance" do
 
     step "open and close the help screen" do
       @terminal.press("C-Space", "?")
-      @terminal.expect_visible("INTERMS HOTKEYS", "Ctrl+Space, l")
+      @terminal.expect_visible("INTERMS HOTKEYS", "Ctrl+Space, l", "Ctrl+Space, c")
       @terminal.press("Escape")
       @terminal.expect_visible("INTERMS_SECOND_SESSION")
     end

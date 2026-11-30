@@ -8,7 +8,7 @@ private def show_help : Nil
     @writer.write_line("  Ctrl+Space, 1–9   Select session")
     @writer.write_line("  Ctrl+Space, n     Next session")
     @writer.write_line("  Ctrl+Space, p     Previous session")
-    @writer.write_line("  Ctrl+Space, a     Add shell")
+    @writer.write_line("  Ctrl+Space, c     Create shell")
     @writer.write_line("  Ctrl+Space, x     Close active session")
     @writer.write_line("  Ctrl+Space, q     Quit")
     @writer.write_line
