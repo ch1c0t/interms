@@ -439,237 +439,236 @@ module Interms
     end
   end
 
-  class Session
-    getter name : String
-    
-    @rows : Int32
-    @columns : Int32
-    @shell_command : String
-    @pty : PTY::Session
-    
-    @mutex = Sync::Mutex.new
-    @state : Symbol = :created
-    @exit_code : Int32? = nil
-    @error : String? = nil
-    @output = IO::Memory.new
+  class SentinelFilter
+    module Activate
+      def activate : Bool
+        if index = @pending.index(@prompt_marker)
+          take_pending(index + @prompt_marker.bytesize)
+          @ready = true
+        elsif @pending.includes?(@exit_marker)
     @pending = ""
+          @finished = true
+        else
+          retain_possible_marker
+    end
+        @ready
+    end
+    end
+    
+    module DrainPending
+      def drain_pending : String
+        String.build do |output|
+          loop do
+            prompt_index = @pending.index(@prompt_marker)
+            exit_index = @pending.index(@exit_marker)
+            if exit_index && (!prompt_index || exit_index <= prompt_index)
+              output << take_pending(exit_index)
+              @pending = ""
+              @finished = true
+              break
+            elsif prompt_index
+              output << take_pending(prompt_index)
+              output << "$ "
+              take_pending(@prompt_marker.bytesize)
+            else
+              emit_safe_prefix(output)
+              break
+            end
+          end
+      end
+    end
+    end
+    
+    module EmitSafePrefix
+      private def emit_safe_prefix(output : IO) : Nil
+        safe_bytes = @pending.bytesize - matching_marker_prefix
+        output << take_pending(safe_bytes) if safe_bytes > 0
+      end
+    end
+    
+    module Feed
+      def feed(chunk : String) : String
+        return "" if @finished
+        @pending += chunk
+        was_ready = @ready
+        return "" unless @ready || activate
+        (was_ready ? "" : "$ ") + drain_pending
+      end
+    end
+    
+    module Finished
+      def finished? : Bool
+        @finished
+      end
+    end
+    
+    module MatchingMarkerPrefix
+      private def matching_marker_prefix : Int32
+        marker_limit = {@prompt_marker.bytesize - 1, @exit_marker.bytesize - 1}.max
+        maximum = {@pending.bytesize, marker_limit}.min
+        maximum.downto(1) do |length|
+          suffix = @pending.byte_slice(@pending.bytesize - length, length)
+          return length if suffix == @prompt_marker.byte_slice(0, length)
+          return length if suffix == @exit_marker.byte_slice(0, length)
+        end
+        0
+      end
+    end
+    
+    module Ready
+      def ready? : Bool
+        @ready
+      end
+      end
+    
+    module RetainPossibleMarker
+      private def retain_possible_marker : Nil
+        take_pending(@pending.bytesize - matching_marker_prefix)
+      end
+    end
+    
+    module TakePending
+      private def take_pending(length : Int32) : String
+        value = @pending.byte_slice(0, length) || ""
+        @pending = @pending.byte_slice(length, @pending.bytesize - length) || ""
+        value
+      end
+    end
+    
+    module ZZSentinelFilterMethods
+      include Ready
+      include Finished
+      include Feed
+      include Activate
+      include DrainPending
+      include TakePending
+      include MatchingMarkerPrefix
+      include RetainPossibleMarker
+      include EmitSafePrefix
+    end
+    
     @prompt_marker : String
     @exit_marker : String
+    @pending = ""
     @ready = false
-    @shell_finished = false
-    @stopping = false
-    @startup_paths = [] of String
-    
-    def initialize(
-      @name : String,
-      shell : String | Symbol = :sh,
-      @rows : Int32 = 24,
-      @columns : Int32 = 80,
-      cwd : String? = nil,
-      environment : Hash(String, String) = {} of String => String
-    )
-      validate_name
-      raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-    
-      @shell_command = shell.is_a?(Symbol) ? shell.to_s : shell
-      pty_environment = environment.dup
-      pty_environment["PS1"] = "$ "
-      # Keep a predictable POSIX shell as the PTY control process. The requested
-      # interactive shell is launched inside it by #interactive_shell_command.
-      @pty = PTY::Session.new(
-        :sh,
-        rows: @rows,
-        columns: @columns,
-        name: @name,
-        env: pty_environment,
-        cwd: cwd
-      )
-      @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
-      @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
+    @finished = false
+    include ZZSentinelFilterMethods
+    def initialize(@prompt_marker : String, @exit_marker : String)
     end
-    
-    # Adopt an existing PTY::Session. The PTY must be a fresh session or an
-    # interactive shell session that can accept the Interms startup commands.
-    def initialize(
-      @name : String,
-      @pty : PTY::Session,
-      interactive_shell : String | Symbol = :sh
-    )
-      validate_name
-      @rows = @pty.rows
-      @columns = @pty.columns
-      raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-    
-      @shell_command = interactive_shell.is_a?(Symbol) ? interactive_shell.to_s : interactive_shell
-      @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
-      @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
-    end
-    
-    def pty : PTY::Session
-      @pty
-    end
-    
-    private def validate_name : Nil
-      unless @name.matches?(/\A[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}\z/)
-        raise ArgumentError.new("Invalid session name: #{@name.inspect}")
-      end
-    end
-    
-    def state : Symbol
-      @mutex.synchronize { @state }
-    end
-    
-    def running? : Bool
-      state == :running
-    end
-    
-    def exit_code : Int32?
-      @mutex.synchronize { @exit_code }
-    end
-    
-    def error : String?
-      @mutex.synchronize { @error }
-    end
-    
-    # A snapshot of the raw terminal byte stream received since the child shell
-    # displayed its first prompt.
-    def output : String
-      @mutex.synchronize { @output.to_s }
-    end
-    
-    def start(on_output : Proc(Session, String, Nil)? = nil) : self
-      current = state
-      return self if current == :running
-      unless current == :created
-        raise "Cannot start session '#{@name}' from state #{current}"
-      end
-    
-      @mutex.synchronize { @state = :starting }
-    
-      begin
-        @pty.start
-    
-        # Hide the command wrapper that PTY::Session#run writes to the parent
-        # shell. The interactive child shell turns echo back on before prompting.
-        @pty.write("stty -echo\n")
-    
-        callback = on_output || ->(_session : Session, _chunk : String) { }
-        spawn do
-          run_interactive_shell(callback)
         end
     
-        wait_until_ready
-        self
-      rescue ex
-        @mutex.synchronize do
-          @state = :failed
-          @error = ex.message || ex.class.name
+  class Session
+    module CleanupStartupPaths
+      private def cleanup_startup_paths : Nil
+        @startup_paths.each do |path|
+          if Dir.exists?(path)
+            [".zshenv", ".zshrc"].each do |name|
+              child = File.join(path, name)
+              File.delete(child) if File.file?(child)
         end
-        @pty.terminate if @pty.started?
-        raise ex
+            Dir.delete(path)
+          elsif File.exists?(path)
+            File.delete(path)
       end
+        rescue
+          # Session teardown must not be blocked by temporary startup-file cleanup.
+    end
+        @startup_paths.clear
+    end
     end
     
-    def write(data : String) : Nil
-      raise "Session '#{@name}' is not running (state: #{state})" unless running?
-      @pty.write(data)
-    end
-    
-    def resize(rows : Int32, columns : Int32) : Nil
-      raise ArgumentError.new("Rows and columns must be positive") if rows <= 0 || columns <= 0
-      @rows = rows
-      @columns = columns
-      @pty.rows = rows
-      @pty.columns = columns
-      @pty.resize(rows, columns) if @pty.started?
-    end
-    
-    def stop : Nil
-      should_terminate = @mutex.synchronize do
-        case @state
-        when :stopped
-          false
-        when :created
-          @state = :stopped
-          false
-        else
-          @stopping = true
-          @state = :stopping
-          true
+    module ErrorAccessor
+      def error : String?
+        @mutex.synchronize { @error }
         end
       end
     
-      return unless should_terminate
-    
-      begin
-        @pty.terminate if @pty.started?
-      ensure
-        @mutex.synchronize { @state = :stopped }
+    module ExitCodeAccessor
+      def exit_code : Int32?
+        @mutex.synchronize { @exit_code }
       end
     end
     
+    module InteractiveCommandBuilder
     private def interactive_command : String
-      prompt = @prompt_marker
-      exit_marker = @exit_marker
-      "stty echo; PS1='#{prompt}'; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' '#{exit_marker}'; exit \"$shell_status\""
+        prompt_literal = shell_literal(@prompt_marker)
+        exit_literal = shell_literal(@exit_marker)
+        "stty echo; INTERMS_PROMPT_MARKER=#{prompt_literal}; INTERMS_EXIT_MARKER=#{exit_literal}; export INTERMS_PROMPT_MARKER INTERMS_EXIT_MARKER; PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' \"$INTERMS_EXIT_MARKER\"; exit \"$shell_status\""
+      end
     end
     
+    module InteractiveShellCommandBuilder
     private def interactive_shell_command : String
       case File.basename(@shell_command)
       when "bash"
         rc_path = File.join(Dir.tempdir, "interms-bash-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}.rc")
-        File.write(rc_path, "if [ -r \"$HOME/.bashrc\" ]; then . \"$HOME/.bashrc\"; fi\nPS1='#{@prompt_marker}'\nexport PS1\n")
+          File.write(rc_path, "if [ -r \"$HOME/.bashrc\" ]; then . \"$HOME/.bashrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\nexport PS1\n")
         @startup_paths << rc_path
         "#{shell_quote(@shell_command)} --rcfile #{shell_quote(rc_path)} -i"
       when "zsh"
         rc_directory = File.join(Dir.tempdir, "interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
         Dir.mkdir(rc_directory)
         zshenv = "if [ -r \"$HOME/.zshenv\" ]; then source \"$HOME/.zshenv\"; fi\nZDOTDIR='#{rc_directory}'; export ZDOTDIR\n"
-        zshrc = "ZDOTDIR=\"$HOME\"; export ZDOTDIR\nif [ -r \"$HOME/.zshrc\" ]; then source \"$HOME/.zshrc\"; fi\nPS1='#{@prompt_marker}'\n"
+          zshrc = "ZDOTDIR=\"$HOME\"; export ZDOTDIR\nif [ -r \"$HOME/.zshrc\" ]; then source \"$HOME/.zshrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\n"
         File.write(File.join(rc_directory, ".zshenv"), zshenv)
         File.write(File.join(rc_directory, ".zshrc"), zshrc)
         @startup_paths << rc_directory
         "ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell_command)} -i"
       when "fish"
-        init_command = "function fish_prompt; printf '%s' '#{@prompt_marker}'; end"
+          init_command = "function fish_prompt; printf '%s' \"$INTERMS_PROMPT_MARKER\"; end"
         "#{shell_quote(@shell_command)} --no-config -i -C #{shell_quote(init_command)}"
       else
         "#{shell_quote(@shell_command)} -i"
       end
     end
+    end
     
-    private def cleanup_startup_paths : Nil
-      @startup_paths.each do |path|
-        if Dir.exists?(path)
-          [".zshenv", ".zshrc"].each do |name|
-            child = File.join(path, name)
-            File.delete(child) if File.file?(child)
+    module OutputAccessor
+      # Display output with internal sentinels removed and prompts rendered as "$ ".
+      def output : String
+        @mutex.synchronize { @output.to_s }
           end
-          Dir.delete(path)
-        elsif File.exists?(path)
-          File.delete(path)
         end
-      rescue
-        # Session teardown must not be blocked by temporary startup-file cleanup.
+  
+    module PtyAccessor
+      def pty : PTY::Session
+        @pty
       end
-      @startup_paths.clear
     end
     
-    private def shell_quote(value : String) : String
-      "'" + value.gsub("'", "'\\''") + "'"
+    module ReceiveOutput
+      private def receive_output(chunk : String, callback : Proc(Session, String, Nil)) : Nil
+        emitted = @mutex.synchronize do
+          visible = @output_filter.feed(chunk)
+          @state = :running if @output_filter.ready?
+          @output.write(visible.to_slice) unless visible.empty?
+          visible
+        end
+        callback.call(self, emitted) unless emitted.empty?
+      end
     end
     
-    private def run_interactive_shell(callback : Proc(Session, String, Nil)) : Nil
-      begin
-        result = @pty.run(interactive_command) do |chunk|
-          receive_output(chunk, callback)
+    module ResizeSession
+      def resize(rows : Int32, columns : Int32) : Nil
+        raise ArgumentError.new("Rows and columns must be positive") if rows <= 0 || columns <= 0
+        @rows = rows
+        @columns = columns
+        @pty.rows = rows
+        @pty.columns = columns
+        @pty.resize(rows, columns) if @pty.started?
+      end
         end
     
+    module RunInteractiveShell
+      private def run_interactive_shell(callback : Proc(Session, String, Nil)) : Nil
+        begin
+          result = @pty.run(interactive_command) { |chunk| receive_output(chunk, callback) }
         @mutex.synchronize do
           @exit_code = result.status
           unless @stopping
-            @state = @shell_finished ? :exited : :failed
-            @error ||= "Interactive shell ended before its exit marker was received" unless @shell_finished
+              finished = @output_filter.finished?
+              @state = finished ? :exited : :failed
+              @error ||= "Interactive shell ended before its exit marker was received" unless finished
           end
         end
       rescue ex
