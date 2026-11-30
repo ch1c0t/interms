@@ -97,6 +97,7 @@ RSpec.describe "Interms interactive acceptance" do
         {"HOME" => @zsh_home, "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config")},
         "zsh", "-fc", "autoload -Uz compaudit; compaudit"
       ).first
+      expect(@compaudit).to be_empty, "Zsh reports insecure completion directories:\n#{@compaudit}"
     end
 
     step "start Interms with Zsh and inspect its ZLE binding" do
