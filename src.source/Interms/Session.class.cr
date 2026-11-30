@@ -19,7 +19,8 @@ def initialize(@name : String, shell : String | Symbol = :sh,
   @shell = shell.to_s
   pty_environment = environment.dup
   pty_environment["PS1"] = "$ "
-  @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
+  # Preserve the outer terminal type for shell line editors and terminfo.
+  @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, env: pty_environment, cwd: cwd)
   @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
