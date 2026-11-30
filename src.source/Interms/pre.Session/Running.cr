@@ -1,5 +1,3 @@
-module Running
-  def running? : Bool
-    state == :running
-  end
+def running? : Bool
+  state == :running
 end

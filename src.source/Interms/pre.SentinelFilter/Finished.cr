@@ -1,5 +1,3 @@
-module Finished
-  def finished? : Bool
-    @finished
-  end
+def finished? : Bool
+  @finished
 end

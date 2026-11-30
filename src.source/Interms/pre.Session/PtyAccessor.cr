@@ -1,5 +1,3 @@
-module PtyAccessor
-  def pty : PTY::Session
-    @pty
-  end
+def pty : PTY::Session
+  @pty
 end

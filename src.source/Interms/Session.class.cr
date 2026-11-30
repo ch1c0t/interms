@@ -1,5 +1,4 @@
 getter name : String
-
 @rows : Int32
 @columns : Int32
 @shell_command : String
@@ -14,4 +13,4 @@ getter name : String
 @output_filter : SentinelFilter
 @stopping = false
 @startup_paths = [] of String
-include SessionMethods
+include ZZSessionMethods

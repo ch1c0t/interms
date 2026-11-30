@@ -3,4 +3,4 @@
 @pending = ""
 @ready = false
 @finished = false
-include SentinelFilterMethods
+include ZZSentinelFilterMethods

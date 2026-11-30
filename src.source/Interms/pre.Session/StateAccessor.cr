@@ -1,5 +1,3 @@
-module StateAccessor
-  def state : Symbol
-    @mutex.synchronize { @state }
-  end
+def state : Symbol
+  @mutex.synchronize { @state }
 end

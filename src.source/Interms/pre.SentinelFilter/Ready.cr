@@ -1,5 +1,3 @@
-module Ready
-  def ready? : Bool
-    @ready
-  end
+def ready? : Bool
+  @ready
 end
