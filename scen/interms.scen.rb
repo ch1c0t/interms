@@ -103,6 +103,7 @@ RSpec.describe "Interms interactive acceptance" do
           "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config"),
         }
       )
+      @terminal.expect_visible("$ ", timeout: 10)
       @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs '\em'})
       @terminal.expect_visible("INTERMS_ZSH_VERSION=", "INTERMS_USER_ZDOTDIR=#{File.join(@zsh_home, ".config", "zsh")}", "interms_test_widget")
       @terminal.press("M-m")
