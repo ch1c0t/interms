@@ -95,15 +95,21 @@ RSpec.describe "Interms interactive acceptance" do
     end
 
     step "start Interms with Zsh and inspect its ZLE binding" do
+      @stderr_log = File.join(@zsh_home, "interms.stderr")
       @terminal = tui(name: "interms-zsh", columns: 100, rows: 32)
       @terminal.start(
-        [ENV.fetch("INTERMS_BIN", "./bin/interms"), "--shell", "zsh"],
+        ["/bin/sh", "-c", "exec ./bin/interms --shell zsh 2>#{@stderr_log}"],
         env: {
           "HOME" => @zsh_home,
-          "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config"),
+          "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config")
         }
       )
-      @terminal.expect_visible("$ ", timeout: 10)
+      begin
+        @terminal.expect_visible("$ ", timeout: 10)
+      rescue Scen::TUI::ExpectationError => error
+        stderr = File.file?(@stderr_log) ? File.read(@stderr_log) : "(stderr file missing)"
+        raise "#{error.message}\nInterms stderr:\n#{stderr}"
+      end
       @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs '\em'})
       @terminal.expect_visible("INTERMS_ZSH_VERSION=", "INTERMS_USER_ZDOTDIR=#{File.join(@zsh_home, ".config", "zsh")}", "interms_test_widget")
       @terminal.press("M-m")
