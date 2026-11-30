@@ -80,7 +80,7 @@ RSpec.describe "Interms interactive acceptance" do
   end
   scenario "forwards Alt+M to Zsh ZLE in every new shell" do
     step "prepare an isolated XDG-style Zsh configuration" do
-      @zsh_home = Dir.mktmpdir("interms-zsh-home")
+      @zsh_home = Dir.mktmpdir("interms-zsh-home", Dir.pwd)
       zsh_config = File.join(@zsh_home, ".config", "zsh")
       FileUtils.mkdir_p(zsh_config)
       File.write(File.join(@zsh_home, ".zshenv"), "ZDOTDIR=\"${XDG_CONFIG_HOME:-$HOME/.config}/zsh\"\n")
