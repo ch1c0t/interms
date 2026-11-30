@@ -1,8 +1,14 @@
 # frozen_string_literal: true
 
+require "fileutils"
+require "tmpdir"
 require "scen/rspec"
 
 RSpec.describe "Interms interactive acceptance" do
+  after do
+    FileUtils.remove_entry(@zsh_home) if @zsh_home && Dir.exist?(@zsh_home)
+  end
+
   scenario "starts, switches, resizes, and closes shell sessions" do
     step "start the actual Interms CLI in a pseudo-terminal" do
       @terminal = tui(name: "interms", columns: 100, rows: 32)
@@ -72,4 +78,46 @@ RSpec.describe "Interms interactive acceptance" do
       @terminal.wait_for_exit(timeout: 5)
     end
   end
+  scenario "forwards Alt+M to Zsh ZLE in every new shell" do
+    step "prepare an isolated XDG-style Zsh configuration" do
+      @zsh_home = Dir.mktmpdir("interms-zsh-home")
+      zsh_config = File.join(@zsh_home, ".config", "zsh")
+      FileUtils.mkdir_p(zsh_config)
+      File.write(File.join(@zsh_home, ".zshenv"), "ZDOTDIR=\"${XDG_CONFIG_HOME:-$HOME/.config}/zsh\"\n")
+      File.write(File.join(zsh_config, ".zshrc"), <<~'ZSH')
+        function interms_test_widget {
+          print -r -- INTERMS_ALT_M_WIDGET_RAN
+          zle reset-prompt
+        }
+        zle -N interms_test_widget
+        bindkey '\em' interms_test_widget
+      ZSH
+    end
+
+    step "start Interms using SHELL and invoke the ZLE binding" do
+      @terminal = tui(name: "interms-zsh", columns: 100, rows: 32)
+      @terminal.start(
+        [ENV.fetch("INTERMS_BIN", "./bin/interms")],
+        env: {
+          "HOME" => @zsh_home,
+          "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config"),
+          "SHELL" => "zsh"
+        }
+      )
+      @terminal.press("M-m")
+      @terminal.expect_visible("INTERMS_ALT_M_WIDGET_RAN")
+    end
+
+    step "create a second Zsh shell and invoke the same binding" do
+      @terminal.press("C-Space", "c")
+      @terminal.press("M-m")
+      @terminal.expect_visible("INTERMS_ALT_M_WIDGET_RAN")
+    end
+
+    step "quit the Zsh sessions" do
+      @terminal.press("C-Space", "q")
+      @terminal.wait_for_exit(timeout: 5)
+    end
+  end
+
 end

@@ -1,9 +1,9 @@
 require "../interms"
 
-shell : String | Symbol = :sh
+shell : String | Symbol = ENV["SHELL"]? || "/bin/sh"
+shell = "/bin/sh" if shell == ""
 name = "shell"
 cwd : String? = nil
-
 arguments = ARGV.dup
 until arguments.empty?
   argument = arguments.shift

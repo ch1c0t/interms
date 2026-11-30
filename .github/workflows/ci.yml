@@ -22,10 +22,10 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: true
 
-      - name: Install Tmux
+      - name: Install Tmux and Zsh
         run: |
           sudo apt-get update
-          sudo apt-get install -y tmux
+          sudo apt-get install -y tmux zsh
 
       - name: Install Crystal dependencies
         run: shards install

@@ -23,6 +23,10 @@ bundle exec rake
 ./bin/interms --shell bash --name builder --cwd /mnt/shared
 ~~~
 
+By default, the CLI starts the shell named by `$SHELL`, falling back to
+`/bin/sh` when it is unset or empty. `--shell` overrides that choice. Shells
+created with `Ctrl+Space, c` use the active session's shell.
+
 Press **Ctrl+Space** to open the session command menu:
 
 | Key | Action |
@@ -85,15 +89,15 @@ active-session changes.
 
 The lower-level `Interms::Session` abstraction is also public when an
 application needs to manage a PTY session directly. Construct one with shell
-options, or wrap an existing `PTY::Session` and register it with
-`Manager#add(session)`. Access the underlying object through
-`Interms::Session#pty`.
+options, or wrap an existing `PTY::Session` and register it with `Manager#add`.
+Access the underlying object through `Interms::Session#pty`.
 
 ## Acceptance tests
 
 The end-to-end scenario uses [scen](https://github.com/ch1c0t/scen) from its
 `main` branch to drive the real `interms` executable inside an isolated Tmux
-pseudo-terminal. Ruby 3.4 or newer and Tmux are required.
+pseudo-terminal. Ruby 3.4 or newer and Tmux are required; the Zsh binding
+scenario also requires Zsh.
 
 Run the scenario after building Interms:
 
@@ -110,11 +114,11 @@ To watch the TUI while the scenario runs:
 bundle exec scen --show --step-delay 0.8
 ~~~
 
-The scenario covers shell input/output, creating and listing sessions,
-switching between sessions, retaining inactive-session output, propagating a
-terminal resize to the active PTY, closing a session, and clean shutdown.
-Its source is `scen/interms.scen.rb`. CI runs this scenario alongside the
-Crystal specs.
+The scenarios cover shell input/output, shell selection and inherited ZLE
+bindings, creating and listing sessions, switching between sessions,
+retaining inactive-session output, propagating a terminal resize to the
+active PTY, closing a session, and clean shutdown. Their source is
+`scen/interms.scen.rb`. CI runs these scenarios alongside the Crystal specs.
 
 ## Current rendering model and limitations
 
@@ -125,11 +129,11 @@ it forwards the active session's bytes to the outer terminal and replays a
 session's captured stream when switching back to it. This preserves ordinary
 ANSI colour output and commonly used cursor-control sequences when replayed.
 
-This is not yet a full virtual-terminal emulator. Complex full-screen programs
-that depend on terminal modes, mouse input, focus events, or exact independent
-screen state may not be restored perfectly after switching. A per-session VT
-screen model is a planned next layer; the manager and PTY lifecycle API do not
-depend on the current renderer.
+This is not yet a full virtual-terminal emulator. Complex full-screen
+programs that depend on terminal modes, mouse input, focus events, or exact
+independent screen state may not be restored perfectly after switching. A
+per-session VT screen model is a planned next layer; the manager and PTY
+lifecycle API do not depend on the current renderer.
 
 The output transcript is currently retained in memory for the lifetime of
 each session. Long-running sessions with large output can therefore consume
