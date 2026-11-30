@@ -94,17 +94,16 @@ RSpec.describe "Interms interactive acceptance" do
       ZSH
     end
 
-    step "start Interms using SHELL and invoke the ZLE binding" do
+    step "start Interms with Zsh and inspect its ZLE binding" do
       @terminal = tui(name: "interms-zsh", columns: 100, rows: 32)
       @terminal.start(
-        [ENV.fetch("INTERMS_BIN", "./bin/interms")],
+        [ENV.fetch("INTERMS_BIN", "./bin/interms"), "--shell", "zsh"],
         env: {
           "HOME" => @zsh_home,
           "XDG_CONFIG_HOME" => File.join(@zsh_home, ".config"),
-          "SHELL" => "zsh"
         }
       )
-      @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs 'em'})
+      @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs '\em'})
       @terminal.expect_visible("INTERMS_ZSH_VERSION=", "INTERMS_USER_ZDOTDIR=#{File.join(@zsh_home, ".config", "zsh")}", "interms_test_widget")
       @terminal.press("M-m")
       @terminal.expect_visible("INTERMS_ALT_M_WIDGET_RAN")
