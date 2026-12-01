@@ -48,13 +48,13 @@ describe Interms::ScreenRenderer do
     screen = Term::VT::Screen.new(rows: 2, cols: 8)
     screen.feed("hello")
     previous = screen.dup
-    screen.feed("\e[31m\e[1;1HX")
+    screen.feed("\e[31m\e[1;1Hh")
 
     output = Interms::ScreenRenderer.new.render(screen, previous)
 
     output.should contain("\e[1;1H")
     output.should contain("\e[31m")
-    output.should contain("X")
+    output.should contain("h")
     output.should_not contain("\e[2J")
   end
 

@@ -131,12 +131,12 @@ active PTY, closing a session, and clean shutdown. Their source is
 ## Current rendering model and limitations
 
 Each session owns an independent `Term::VT::Screen`, fed from its PTY stream
-after Interms control markers are filtered. The frontend incrementally compares each new screen with the last frame shown,
-updating only changed cells and cursor state. Full redraws are reserved for
-session switches and resizes. Screen updates use synchronized-update sequences
-where supported. It also mirrors the active screen's mouse, focus-reporting and
-bracketed-paste modes to the outer terminal. Cursor
-position queries (`CSI 6 n`) are answered back through the session PTY.
+after Interms control markers are filtered. The frontend compares each new
+screen with the last frame shown, updating only changed cells and cursor state.
+Full redraws are reserved for session switches and resizes. Screen updates use
+synchronized-update sequences where supported. It also mirrors the active
+screen's mouse, focus-reporting and bracketed-paste modes to the outer terminal.
+Cursor position queries (`CSI 6 n`) are answered back through the session PTY.
 Alternate-screen buffers are maintained independently, so switching sessions
 restores the selected application's current screen rather than replaying its
 output history.
