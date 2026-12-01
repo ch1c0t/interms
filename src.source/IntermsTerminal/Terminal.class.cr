@@ -165,7 +165,7 @@ struct Line
           written += partial
         elsif written + column_width <= width
           if cell.style != current_style
-            append_style(io, cell.style)
+            append_style(io, cell.style, current_style)
             current_style = cell.style
           end
           io << cell.char
@@ -188,7 +188,17 @@ struct Line
     end
   end
 
-  private def append_style(io : IO, style : Term::VT::Style) : Nil
+  private def append_style(
+    io : IO,
+    style : Term::VT::Style,
+    previous : Term::VT::Style
+  ) : Nil
+    if style.default?
+      io << "\e[0m"
+      return
+    end
+
+    io << "\e[0m" unless previous.default?
     codes = [] of String
     codes << "1" if style.bold
     codes << "2" if style.dim
@@ -200,7 +210,6 @@ struct Line
     codes << "9" if style.strikethrough
     append_color(codes, style.fg, 38)
     append_color(codes, style.bg, 48)
-    io << "\e[0m"
     io << "\e[" << codes.join(';') << "m" unless codes.empty?
   end
 
