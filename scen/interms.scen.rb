@@ -86,6 +86,12 @@ RSpec.describe "Interms interactive acceptance" do
       FileUtils.mkdir_p(zsh_config)
       File.write(File.join(@zsh_home, ".zshenv"), "ZDOTDIR=\"${XDG_CONFIG_HOME:-$HOME/.config}/zsh\"\n")
       File.write(File.join(zsh_config, ".zshrc"), <<~'ZSH')
+        autoload -Uz compinit
+        compinit -i
+        function _interms_test_completion {
+          compadd INTERMS_COMPLETION_ALPHA INTERMS_COMPLETION_ALPINE
+        }
+        compdef _interms_test_completion echo
         function interms_test_widget {
           print -r -- INTERMS_ALT_M_WIDGET_RAN
           zle reset-prompt
@@ -116,6 +122,10 @@ RSpec.describe "Interms interactive acceptance" do
         stderr = File.file?(@stderr_log) ? File.read(@stderr_log) : "(stderr file missing)"
         raise "#{error.message}\nInterms stderr:\n#{stderr}\ncompaudit:\n#{@compaudit}"
       end
+      @terminal.type("echo ")
+      @terminal.press("Tab", "Tab")
+      @terminal.expect_visible("INTERMS_COMPLETION_ALPHA", "INTERMS_COMPLETION_ALPINE")
+      @terminal.press("C-u")
       @terminal.submit(%q{printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR"; bindkey -M emacs '\em'})
       @terminal.expect_visible("INTERMS_ZSH_VERSION=", "INTERMS_USER_ZDOTDIR=#{File.join(@zsh_home, ".config", "zsh")}", "interms_test_widget")
       @terminal.press("M-m")
