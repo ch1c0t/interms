@@ -1,5 +1,5 @@
 require "pty"
-require "term-vt"
+require "vt/screen"
 require "sync/mutex"
 require "random"
 

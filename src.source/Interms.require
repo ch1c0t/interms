@@ -1,4 +1,4 @@
 pty
-term-vt
+vt/screen
 sync/mutex
 random
