@@ -911,8 +911,8 @@ module Interms
       include ExitCodeAccessor
       include ErrorAccessor
       include OutputAccessor
-      include InitializeScreen
       include ScreenAccessor
+      include InitializeScreen
       include StartSession
       include WriteToSession
       include ResizeSession
@@ -1049,9 +1049,9 @@ module Interms
     end
 
     module ZZScreenRendererMethods
-      include AppendColor
       include Render
       include WriteStyle
+      include AppendColor
     end
 
     include ZZScreenRendererMethods
