@@ -73,13 +73,13 @@ module IntermsTerminal
       pending = [] of Term::VT::Cell
       last_row = last_used_row(screen, cursor[:row])
       last_row.times do |row|
-        pending.concat(screen_row(screen, row))
+        pending.concat(screen_row(screen, row, cursor))
         next if !screen.alt_screen? && screen.row_wrapped?(row)
         lines << Line.new(pending)
         pending = [] of Term::VT::Cell
       end
       if last_row >= 0 && (row_has_content?(screen, last_row) || cursor[:col] > 0)
-        pending.concat(screen_row(screen, last_row))
+        pending.concat(screen_row(screen, last_row, cursor))
       end
       lines << Line.new(pending) unless pending.empty?
       Snapshot.new(lines, screen.rows, screen.cols, cursor, screen.unhandled.dup)
@@ -105,8 +105,21 @@ module IntermsTerminal
       end
     end
     
-    private def screen_row(screen : Term::VT::Screen, row : Int32) : Array(Term::VT::Cell)
-      Array(Term::VT::Cell).new(screen.cols) { |column| screen.cell(row, column) }
+    private def screen_row(
+      screen : Term::VT::Screen,
+      row : Int32,
+      cursor : NamedTuple(row: Int32, col: Int32)
+    ) : Array(Term::VT::Cell)
+      last = screen.cols - 1
+      while last >= 0
+        cell = screen.cell(row, last)
+        break unless cell.blank? && cell.style.default?
+        last -= 1
+      end
+      last = {last, cursor[:col] - 1}.max if row == cursor[:row]
+      last = screen.cols - 1 if !screen.alt_screen? && screen.row_wrapped?(row)
+      return [] of Term::VT::Cell if last < 0
+      Array(Term::VT::Cell).new(last + 1) { |column| screen.cell(row, column) }
     end
     
     struct Line
@@ -114,7 +127,6 @@ module IntermsTerminal
     
       def initialize(cells : Array(Term::VT::Cell))
         @cells = cells.dup
-        trim_trailing_blanks
       end
     
       def self.from_text(text : String) : self
@@ -214,12 +226,6 @@ module IntermsTerminal
         end
       end
     
-      private def trim_trailing_blanks : Nil
-        while cell = @cells.last?
-          break unless cell.blank? && cell.style.default?
-          @cells.pop
-        end
-      end
     
       private def append_style(
         io : IO,

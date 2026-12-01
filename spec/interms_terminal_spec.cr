@@ -19,6 +19,13 @@ describe IntermsTerminal::Terminal do
     line.cells[6].style.fg.index.should eq(196_u8)
   end
 
+  it "preserves meaningful trailing spaces at the live cursor" do
+    terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
+    terminal.feed("ready ")
+
+    terminal.snapshot.lines.first.text.should eq("ready ")
+  end
+
   it "interprets cursor positioning without exposing child control sequences" do
     terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
     terminal.feed("discarded\e[1;1H\e[2Kreport")
