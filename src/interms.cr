@@ -22,13 +22,13 @@ module Interms
         @manager.select(session.name)
       end
     end
-
+  
     module ClearScreen
       private def clear_screen : Nil
         STDOUT.print("\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l\e[2J\e[H")
       end
     end
-
+  
     module CloseActive
       private def close_active : Nil
         if name = @manager.active_name
@@ -37,7 +37,7 @@ module Interms
         @display_mutex.synchronize { render_active }
       end
     end
-
+  
     module ConfigureCallbacks
       private def configure_callbacks : Nil
         @manager.on_output do |session, _chunk|
@@ -50,7 +50,7 @@ module Interms
         end
       end
     end
-
+  
     module ConfigureTerminalModes
       private def configure_terminal_modes(screen : Term::VT::Screen) : Nil
         case screen.mouse_tracking
@@ -68,7 +68,7 @@ module Interms
         STDOUT.print("\e[?2004h") if screen.bracketed_paste?
       end
     end
-
+  
     module HandlePrefix
       private def handle_prefix : Nil
         key = STDIN.read_byte
@@ -96,7 +96,7 @@ module Interms
         end
       end
     end
-
+  
     module RenderActive
       private def render_active : Nil
         clear_screen
@@ -110,7 +110,7 @@ module Interms
         STDOUT.flush
       end
     end
-
+  
     module RenderSessionList
       private def render_session_list : Nil
         @writer.write_line("AVAILABLE SESSIONS")
@@ -129,7 +129,7 @@ module Interms
         @writer.write_line("Press 1–9 to select, or Escape to return.")
       end
     end
-
+  
     module Run
       def run : Nil
         mode = TerminalMode.new
@@ -166,7 +166,7 @@ module Interms
         end
       end
     end
-
+  
     module ShowHelp
       private def show_help : Nil
         @display_mutex.synchronize do
@@ -193,7 +193,7 @@ module Interms
         end
       end
     end
-
+  
     module ShowMessage
       private def show_message(message : String) : Nil
         @display_mutex.synchronize do
@@ -202,7 +202,7 @@ module Interms
         end
       end
     end
-
+  
     module ShowSessionList
       private def show_session_list : Nil
         @display_mutex.synchronize do
@@ -229,7 +229,7 @@ module Interms
         end
       end
     end
-
+  
     module SpawnResizeMonitor
       private def spawn_resize_monitor : Nil
         spawn do
@@ -246,7 +246,7 @@ module Interms
         end
       end
     end
-
+  
     module ZZFrontendMethods
       include Run
       include ConfigureCallbacks
@@ -262,6 +262,7 @@ module Interms
       include ShowMessage
       include ClearScreen
     end
+  
     @manager : Manager
     @display_mutex = Sync::Mutex.new
     @writer : TerminalWriter
@@ -276,6 +277,7 @@ module Interms
       @screen_renderer = ScreenRenderer.new
     end
   end
+
   class Manager
     @mutex = Sync::Mutex.new
     @sessions = {} of String => Session
@@ -503,7 +505,7 @@ module Interms
   class ScreenRenderer
     module AppendColor
       private def append_color(codes : Array(String), color : Term::VT::Color,
-                               extended : Int32, normal : Int32, bright : Int32) : Nil
+                              extended : Int32, normal : Int32, bright : Int32) : Nil
         case color.kind
         when Term::VT::Color::Kind::Indexed
           index = color.index.to_i
@@ -519,7 +521,7 @@ module Interms
         end
       end
     end
-
+  
     module Render
       def render(screen : Term::VT::Screen) : String
         String.build do |io|
@@ -545,7 +547,7 @@ module Interms
         end
       end
     end
-
+  
     module WriteStyle
       private def write_style(io : IO, style : Term::VT::Style) : Nil
         io << "\e[0m"
@@ -563,13 +565,13 @@ module Interms
         io << "\e[#{codes.join(';')}m" unless codes.empty?
       end
     end
-
+  
     module ZZScreenRendererMethods
       include Render
       include WriteStyle
       include AppendColor
     end
-
+  
     include ZZScreenRendererMethods
   end
 
@@ -723,7 +725,7 @@ module Interms
         @mutex.synchronize { @exit_code }
       end
     end
-
+  
     module InitializeScreen
       private def initialize_screen : Nil
         @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
@@ -743,7 +745,7 @@ module Interms
         exit_literal = shell_literal(@exit_marker)
         "stty echo; INTERMS_PROMPT_MARKER=#{prompt_literal}; INTERMS_EXIT_MARKER=#{exit_literal}; export INTERMS_PROMPT_MARKER INTERMS_EXIT_MARKER; PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' \"$INTERMS_EXIT_MARKER\"; exit \"$shell_status\""
       end
-
+      
       private def interactive_program_command : String
         argv = @command.not_nil!.map { |argument| shell_quote(argument) }.join(" ")
         "printf '%s' #{shell_literal(@prompt_marker)}; #{argv}; program_status=$?; printf '%s' #{shell_literal(@exit_marker)}; exit \"$program_status\""
@@ -768,7 +770,7 @@ module Interms
         end
       end
     end
-
+  
     module OutputAccessor
       # Display output with internal sentinels removed and prompts rendered as "$ ".
       def output : String
@@ -841,7 +843,7 @@ module Interms
         state == :running
       end
     end
-
+  
     module ScreenAccessor
       def screen : Term::VT::Screen
         @mutex.synchronize { @screen.dup }
@@ -956,7 +958,7 @@ module Interms
         "INTERMS_INITIAL_ZDOTDIR=\"${INTERMS_INITIAL_ZDOTDIR:-${ZDOTDIR:-$HOME}}\"; export INTERMS_INITIAL_ZDOTDIR; ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell)} -i"
       end
     end
-
+  
     module ZStartupEnv
       private def zsh_startup_env(rc_directory : String) : String
         "INTERMS_INITIAL_ZDOTDIR=\"${INTERMS_INITIAL_ZDOTDIR:-$HOME}\"; " +
@@ -967,7 +969,7 @@ module Interms
           "ZDOTDIR=#{shell_quote(rc_directory)}; export ZDOTDIR\n"
       end
     end
-
+  
     module ZStartupRc
       private def zsh_startup_rc : String
         "ZDOTDIR=\"$INTERMS_USER_ZDOTDIR\"; export ZDOTDIR\n" +
@@ -975,7 +977,7 @@ module Interms
           "PS1=\"%{$INTERMS_PROMPT_MARKER%2G%}\"; export PS1\n"
       end
     end
-
+  
     module ZZSessionMethods
       include ValidateName
       include PtyAccessor
@@ -1116,6 +1118,7 @@ module Interms
       {24, 80}
     end
   end
+
   class TerminalWriter
     def initialize(@io : IO = STDOUT)
     end
@@ -1125,5 +1128,4 @@ module Interms
       @io.print("\r\n")
     end
   end
-
 end

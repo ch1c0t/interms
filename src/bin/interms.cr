@@ -22,7 +22,6 @@ name = "shell"
 cwd : String? = nil
 command : Array(String)? = nil
 shell_option = false
-
 arguments = ARGV.dup
 until arguments.empty?
   argument = arguments.shift
