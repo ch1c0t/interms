@@ -9,6 +9,7 @@ getter command : Array(String)?
 @stopping = false
 @startup_paths = [] of String
 @command : Array(String)? = nil
+@screen : Term::VT::Screen
 
 include ZZSessionMethods
 
@@ -35,6 +36,7 @@ def initialize(@name : String, shell : String | Symbol = :sh,
   @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker, command.nil? ? "$ " : "")
+  initialize_screen
 end
 
 def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)
@@ -45,4 +47,5 @@ def initialize(@name : String, @pty : PTY::Session, interactive_shell : String |
   @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
+  initialize_screen
 end

@@ -44,8 +44,9 @@ Press **Ctrl+Space** to open the session command menu:
 | Ctrl+Space, q | Exit interms |
 
 Ordinary keys are forwarded to the active PTY session. Sessions that are not
-visible continue running and their output is retained. Selecting a session
-clears the display and replays its captured terminal byte stream.
+visible continue running. Each session maintains an independent virtual
+terminal screen; selecting a session redraws its current cells, cursor, style,
+and terminal modes rather than replaying its entire output transcript.
 
 ## Library
 
@@ -89,9 +90,10 @@ manager.stop
 sessions; sessions added afterward start immediately. The manager owns session
 lifecycle and forwards input to the active session. `on_output` receives
 (`Session, String`) pairs from the corresponding session's PTY reader fiber.
-Internal prompt and exit markers are removed before callbacks and transcript
-storage, and each prompt is displayed as `$ `. Use `on_switch` to observe
-active-session changes.
+Internal prompt and exit markers are removed before callbacks, screen updates,
+and transcript storage, and each shell prompt is displayed as `$ `. The public
+`Session#screen` accessor returns an independent copy of the current
+`Term::VT::Screen`. Use `on_switch` to observe active-session changes.
 
 The lower-level `Interms::Session` abstraction is also public when an
 application needs to manage a PTY session directly. Construct one with shell
@@ -128,19 +130,22 @@ active PTY, closing a session, and clean shutdown. Their source is
 
 ## Current rendering model and limitations
 
-Each session owns an independent PTY process. Shell sessions have prompts
-rendered as `$ `; process sessions forward the child TUI byte stream without
-rewriting its terminal control sequences.
-The initial frontend is a **pass-through terminal with transcript replay**:
-it forwards the active session's bytes to the outer terminal and replays a
-session's captured stream when switching back to it. This preserves ordinary
-ANSI colour output and commonly used cursor-control sequences when replayed.
+Each session owns an independent `Term::VT::Screen`, fed from its PTY stream
+after Interms control markers are filtered. The frontend renders the cell grid,
+SGR styles, cursor position and visibility; it also mirrors the active screen's
+mouse, focus-reporting and bracketed-paste modes to the outer terminal. Cursor
+position queries (`CSI 6 n`) are answered back through the session PTY.
+Alternate-screen buffers are maintained independently, so switching sessions
+restores the selected application's current screen rather than replaying its
+output history.
 
-This is not yet a full virtual-terminal emulator. Interms resets common terminal
-modes and replays the selected session's output when switching. Complex
-full-screen programs that depend on mouse input, focus events, or exact
-independent screen state may not be restored perfectly; a per-session VT screen
-model is still needed for complete isolation.
+The screen model is provided by [term-vt](https://github.com/crystal-term/vt).
+It implements a documented VT/ANSI subset, not every xterm extension or every
+terminal protocol. Applications relying on unsupported sequences (for example,
+left/right margins, rectangle operations or advanced locator modes) may still
+need additional emulator support. The raw output transcript remains available
+through `Session#output` for diagnostics, but the frontend no longer uses it to
+reconstruct the display.
 
 The output transcript is currently retained in memory for the lifetime of
 each session. Long-running sessions with large output can therefore consume
@@ -151,7 +156,8 @@ substantial memory.
 - `Interms::Manager` owns a registry of named `Interms::Session` objects.
 - Each `Interms::Session` owns one `PTY::Session` and runs either an interactive
   child shell or an argv-based foreground program. Input is written to that
-  PTY, and output is captured through the PTY session's streaming callback.
+  PTY, and output is captured through the PTY session's streaming callback and
+  parsed into its own `Term::VT::Screen`.
 - `Interms::Frontend` owns the outer terminal's raw mode, hotkeys, display,
   and resize detection. It does not own the sessions.
 - The library can be used without loading or starting the interactive

@@ -5,6 +5,8 @@ include Running
 include ExitCodeAccessor
 include ErrorAccessor
 include OutputAccessor
+include ScreenAccessor
+include InitializeScreen
 include StartSession
 include WriteToSession
 include ResizeSession

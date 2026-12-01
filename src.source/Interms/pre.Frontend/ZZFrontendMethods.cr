@@ -1,5 +1,6 @@
 include Run
 include ConfigureCallbacks
+include ConfigureTerminalModes
 include SpawnResizeMonitor
 include HandlePrefix
 include ShowSessionList

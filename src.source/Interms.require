@@ -1,3 +1,4 @@
 pty
+term-vt
 sync/mutex
 random
