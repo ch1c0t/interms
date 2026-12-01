@@ -38,6 +38,14 @@ describe IntermsTerminal::Terminal do
     line.render.should eq("\e[38;2;1;2;3m界e\u0301\e[0m")
   end
 
+  it "wraps wide cells without splitting them across rows" do
+    terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
+    terminal.feed("abcdef界Z")
+
+    line = terminal.snapshot.lines.first
+    line.wrap(7).map(&.text).should eq(["abcdef", "界Z"])
+  end
+
   it "retains output lines after they scroll into terminal history" do
     terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
     terminal.feed((1..8).map { |number| "line #{number}" }.join("\r\n"))

@@ -141,6 +141,36 @@ struct Line
     render_cells(start_column.clamp(0, Int32::MAX), width)
   end
 
+  def wrap(max_width : Int32) : Array(self)
+    raise ArgumentError.new("Width must be positive") if max_width <= 0
+    rows = [] of self
+    current = [] of Term::VT::Cell
+    used = 0
+    index = 0
+
+    while index < @cells.size
+      cell = @cells[index]
+      if cell.continuation
+        index += 1
+        next
+      end
+
+      width = cell_width(cell)
+      if used > 0 && used + width > max_width
+        rows << self.new(current)
+        current = [] of Term::VT::Cell
+        used = 0
+      end
+      current << cell
+      current << @cells[index + 1] if width == 2 && @cells[index + 1]?.try(&.continuation)
+      used += width
+      index += width
+    end
+
+    rows << self.new(current)
+    rows
+  end
+
   private def render_cells(start_column : Int32, width : Int32) : String
     column = 0
     written = 0
