@@ -1,4 +1,5 @@
 require "pty"
+require "term-vt/vt/screen"
 require "sync/mutex"
 require "random"
 
@@ -24,7 +25,7 @@ module Interms
 
     module ClearScreen
       private def clear_screen : Nil
-        STDOUT.print("\e[0m\e[?25h\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l\e[?2004l\e[?1049l\e[2J\e[H\e[?1049h")
+        STDOUT.print("\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l\e[2J\e[H")
       end
     end
 
@@ -39,17 +40,32 @@ module Interms
 
     module ConfigureCallbacks
       private def configure_callbacks : Nil
-        @manager.on_output do |session, chunk|
+        @manager.on_output do |session, _chunk|
           @display_mutex.synchronize do
-            if !@menu_open && @manager.active_session == session
-              STDOUT.print(chunk)
-              STDOUT.flush
-            end
+            render_active if !@menu_open && @manager.active_session == session
           end
         end
         @manager.on_switch do |_session|
           @display_mutex.synchronize { render_active unless @menu_open }
         end
+      end
+    end
+
+    module ConfigureTerminalModes
+      private def configure_terminal_modes(screen : Term::VT::Screen) : Nil
+        case screen.mouse_tracking
+        when Term::VT::MouseTracking::X10 then STDOUT.print("\e[?9h")
+        when Term::VT::MouseTracking::Normal then STDOUT.print("\e[?1000h")
+        when Term::VT::MouseTracking::Button then STDOUT.print("\e[?1002h")
+        when Term::VT::MouseTracking::Any then STDOUT.print("\e[?1003h")
+        end
+        case screen.mouse_encoding
+        when Term::VT::MouseEncoding::Utf8 then STDOUT.print("\e[?1005h")
+        when Term::VT::MouseEncoding::Sgr then STDOUT.print("\e[?1006h")
+        when Term::VT::MouseEncoding::Urxvt then STDOUT.print("\e[?1015h")
+        end
+        STDOUT.print("\e[?1004h") if screen.focus_reporting?
+        STDOUT.print("\e[?2004h") if screen.bracketed_paste?
       end
     end
 
@@ -85,8 +101,9 @@ module Interms
       private def render_active : Nil
         clear_screen
         if session = @manager.active_session
-          STDOUT.print("\e[?1049l") if session.command
-          STDOUT.print(session.output)
+          screen = session.screen
+          configure_terminal_modes(screen)
+          STDOUT.print(@screen_renderer.render(screen))
         else
           @writer.write_line("No active sessions. Press Ctrl+Space, c to create a shell or Ctrl+Space, q to quit.")
         end
@@ -233,6 +250,7 @@ module Interms
     module ZZFrontendMethods
       include Run
       include ConfigureCallbacks
+      include ConfigureTerminalModes
       include SpawnResizeMonitor
       include HandlePrefix
       include ShowSessionList
@@ -247,6 +265,7 @@ module Interms
     @manager : Manager
     @display_mutex = Sync::Mutex.new
     @writer : TerminalWriter
+    @screen_renderer : ScreenRenderer
     @menu_open = false
     @running = Atomic(Bool).new(false)
     
@@ -254,6 +273,7 @@ module Interms
     
     def initialize(@manager : Manager)
       @writer = TerminalWriter.new
+      @screen_renderer = ScreenRenderer.new
     end
   end
   class Manager
@@ -480,6 +500,79 @@ module Interms
     end
   end
 
+  class ScreenRenderer
+    module AppendColor
+      private def append_color(codes : Array(String), color : Term::VT::Color,
+                               extended : Int32, normal : Int32, bright : Int32) : Nil
+        case color.kind
+        when Term::VT::Color::Kind::Indexed
+          index = color.index.to_i
+          if index < 8
+            codes << (normal + index).to_s
+          elsif index < 16
+            codes << (bright + index - 8).to_s
+          else
+            codes.concat([extended.to_s, "5", index.to_s])
+          end
+        when Term::VT::Color::Kind::RGB
+          codes.concat([extended.to_s, "2", color.red.to_s, color.green.to_s, color.blue.to_s])
+        end
+      end
+    end
+
+    module Render
+      def render(screen : Term::VT::Screen) : String
+        String.build do |io|
+          io << "\e[0m\e[2J"
+          current_style = Term::VT::Style::DEFAULT
+          screen.rows.times do |row|
+            io << "\e[#{row + 1};1H"
+            screen.cols.times do |col|
+              cell = screen.cell(row, col)
+              next if cell.continuation
+              if cell.style != current_style
+                write_style(io, cell.style)
+                current_style = cell.style
+              end
+              io << cell.char
+              io << cell.extras if cell.extras
+            end
+          end
+          io << "\e[0m"
+          cursor = screen.cursor
+          io << (screen.cursor_visible? ? "\e[?25h" : "\e[?25l")
+          io << "\e[#{cursor[:row] + 1};#{cursor[:col] + 1}H"
+        end
+      end
+    end
+
+    module WriteStyle
+      private def write_style(io : IO, style : Term::VT::Style) : Nil
+        io << "\e[0m"
+        codes = [] of String
+        codes << "1" if style.bold
+        codes << "2" if style.dim
+        codes << "3" if style.italic
+        codes << "4" if style.underline
+        codes << "5" if style.blink
+        codes << "7" if style.inverse
+        codes << "8" if style.hidden
+        codes << "9" if style.strikethrough
+        append_color(codes, style.fg, 38, 30, 90)
+        append_color(codes, style.bg, 48, 40, 100)
+        io << "\e[#{codes.join(';')}m" unless codes.empty?
+      end
+    end
+
+    module ZZScreenRendererMethods
+      include Render
+      include WriteStyle
+      include AppendColor
+    end
+
+    include ZZScreenRendererMethods
+  end
+
   class SentinelFilter
     module Activate
       def activate : Bool
@@ -630,6 +723,18 @@ module Interms
         @mutex.synchronize { @exit_code }
       end
     end
+
+    module InitializeScreen
+      private def initialize_screen : Nil
+        @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
+        @screen.on_report = ->(reply : Bytes) do
+          begin
+            @pty.write(String.new(reply)) if @pty.started?
+          rescue IO::Error
+          end
+        end
+      end
+    end
   
     module InteractiveCommandBuilder
       private def interactive_command : String
@@ -682,7 +787,10 @@ module Interms
         emitted = @mutex.synchronize do
           visible = @output_filter.feed(chunk)
           @state = :running if @output_filter.ready?
-          @output.write(visible.to_slice) unless visible.empty?
+          unless visible.empty?
+            @output.write(visible.to_slice)
+            @screen.feed(visible)
+          end
           visible
         end
         callback.call(self, emitted) unless emitted.empty?
@@ -692,8 +800,11 @@ module Interms
     module ResizeSession
       def resize(rows : Int32, columns : Int32) : Nil
         raise ArgumentError.new("Rows and columns must be positive") if rows <= 0 || columns <= 0
-        @rows = rows
-        @columns = columns
+        @mutex.synchronize do
+          @rows = rows
+          @columns = columns
+          @screen.resize(rows, columns)
+        end
         @pty.rows = rows
         @pty.columns = columns
         @pty.resize(rows, columns) if @pty.started?
@@ -728,6 +839,12 @@ module Interms
     module Running
       def running? : Bool
         state == :running
+      end
+    end
+
+    module ScreenAccessor
+      def screen : Term::VT::Screen
+        @mutex.synchronize { @screen.dup }
       end
     end
   
@@ -867,6 +984,8 @@ module Interms
       include ExitCodeAccessor
       include ErrorAccessor
       include OutputAccessor
+      include ScreenAccessor
+      include InitializeScreen
       include StartSession
       include WriteToSession
       include ResizeSession
@@ -894,6 +1013,7 @@ module Interms
     @stopping = false
     @startup_paths = [] of String
     @command : Array(String)? = nil
+    @screen : Term::VT::Screen
     
     include ZZSessionMethods
     
@@ -920,6 +1040,8 @@ module Interms
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker, command.nil? ? "$ " : "")
+      @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
+      initialize_screen
     end
     
     def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)
@@ -930,6 +1052,8 @@ module Interms
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
+      @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
+      initialize_screen
     end
   end
 

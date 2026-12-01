@@ -45,6 +45,7 @@ describe Interms::Session do
       session.state.should eq(:exited)
       session.exit_code.should eq(0)
       session.output.should contain("INTERMS_PROGRAM_KEY=q")
+      session.screen.text.should contain("INTERMS_PROGRAM_KEY=q")
     ensure
       session.stop
     end

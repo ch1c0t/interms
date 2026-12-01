@@ -1,10 +1,7 @@
 private def configure_callbacks : Nil
-  @manager.on_output do |session, chunk|
+  @manager.on_output do |session, _chunk|
     @display_mutex.synchronize do
-      if !@menu_open && @manager.active_session == session
-        STDOUT.print(chunk)
-        STDOUT.flush
-      end
+      render_active if !@menu_open && @manager.active_session == session
     end
   end
   @manager.on_switch do |_session|
