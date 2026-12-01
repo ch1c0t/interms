@@ -35,7 +35,7 @@ describe IntermsTerminal::Terminal do
     line.text.should eq("界e\u0301")
     line.width.should eq(3)
     line.cells.first.style.fg.kind.should eq(Term::VT::Color::Kind::RGB)
-    line.render.should contain("\e[38;2;1;2;3m")
+    line.render.should eq("\e[38;2;1;2;3m界e\u0301\e[0m")
   end
 
   it "retains output lines after they scroll into terminal history" do
@@ -43,6 +43,20 @@ describe IntermsTerminal::Terminal do
     terminal.feed((1..8).map { |number| "line #{number}" }.join("\r\n"))
 
     terminal.snapshot.lines.map(&.text).should eq((1..8).map { |number| "line #{number}" })
+  end
+
+  it "preserves intentional blank lines but omits the trailing cursor row" do
+    terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
+    terminal.feed("\r\n\r\n")
+
+    terminal.snapshot.lines.map(&.text).should eq(["", ""])
+  end
+
+  it "omits the empty cursor row after a final newline" do
+    terminal = IntermsTerminal::Terminal.new(rows: 4, columns: 40)
+    terminal.feed("report\r\n")
+
+    terminal.snapshot.lines.map(&.text).should eq(["report"])
   end
 
   it "supports resetting and reusing the same terminal model" do

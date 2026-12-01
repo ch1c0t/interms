@@ -69,12 +69,10 @@ private def build_snapshot(screen : Term::VT::Screen) : Snapshot
     lines << Line.new(pending)
     pending = [] of Term::VT::Cell
   end
-  pending.concat(screen_row(screen, last_row)) if last_row >= 0
-  lines << Line.new(pending) if pending.any?
-  trim_empty_tail(lines)
-  if lines.size == 1 && lines.first.empty? && cursor == {row: 0, col: 0} && screen.scrollback_text.empty?
-    lines.clear
+  if last_row >= 0 && (row_has_content?(screen, last_row) || cursor[:col] > 0)
+    pending.concat(screen_row(screen, last_row))
   end
+  lines << Line.new(pending) unless pending.empty?
   Snapshot.new(lines, screen.rows, screen.cols, cursor, screen.unhandled.dup)
 end
 
@@ -100,10 +98,6 @@ end
 
 private def screen_row(screen : Term::VT::Screen, row : Int32) : Array(Term::VT::Cell)
   Array(Term::VT::Cell).new(screen.cols) { |column| screen.cell(row, column) }
-end
-
-private def trim_empty_tail(lines : Array(Line)) : Nil
-  lines.pop while lines.size > 1 && lines.last.empty?
 end
 
 struct Line
