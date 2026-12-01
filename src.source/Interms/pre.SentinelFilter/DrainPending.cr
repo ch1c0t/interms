@@ -10,7 +10,7 @@ def drain_pending : String
         break
       elsif prompt_index
         output << take_pending(prompt_index)
-        output << "$ "
+        output << @prompt_text
         take_pending(@prompt_marker.bytesize)
       else
         emit_safe_prefix(output)

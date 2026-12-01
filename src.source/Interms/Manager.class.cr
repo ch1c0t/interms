@@ -55,9 +55,10 @@ def add(
   name : String,
   shell : String | Symbol = :sh,
   cwd : String? = nil,
-  environment : Hash(String, String) = {} of String => String
+  environment : Hash(String, String) = {} of String => String,
+  command : Array(String)? = nil
 ) : Session
-  add(Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd, environment: environment))
+  add(Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd, environment: environment, command: command))
 end
 
 # Register an Interms::Session that the application constructed itself.

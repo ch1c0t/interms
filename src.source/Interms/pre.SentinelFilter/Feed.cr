@@ -3,5 +3,5 @@ def feed(chunk : String) : String
   @pending += chunk
   was_ready = @ready
   return "" unless @ready || activate
-  (was_ready ? "" : "$ ") + drain_pending
+  (was_ready ? "" : @prompt_text) + drain_pending
 end
