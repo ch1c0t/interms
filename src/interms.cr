@@ -10,31 +10,6 @@ module Interms
 
   class Frontend
 
-    module AppendMouseEncoding
-      private def append_mouse_encoding(io : IO, mode : Term::VT::MouseEncoding, enabled : Bool) : Nil
-        code = case mode
-               when Term::VT::MouseEncoding::Utf8 then 1005
-               when Term::VT::MouseEncoding::Sgr then 1006
-               when Term::VT::MouseEncoding::Urxvt then 1015
-               else nil
-               end
-        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
-      end
-    end
-
-    module AppendMouseTracking
-      private def append_mouse_tracking(io : IO, mode : Term::VT::MouseTracking, enabled : Bool) : Nil
-        code = case mode
-               when Term::VT::MouseTracking::X10 then 9
-               when Term::VT::MouseTracking::Normal then 1000
-               when Term::VT::MouseTracking::Button then 1002
-               when Term::VT::MouseTracking::Any then 1003
-               else nil
-               end
-        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
-      end
-    end
-
     module AddShell
       private def add_shell : Nil
         index = 2
@@ -46,6 +21,31 @@ module Interms
         shell = @manager.active_session.try(&.shell) || ENV["SHELL"]? || "/bin/sh"
         session = @manager.add("shell-#{index}", shell: shell, cwd: Dir.current)
         @manager.select(session.name)
+      end
+    end
+  
+    module AppendMouseEncoding
+      private def append_mouse_encoding(io : IO, mode : Term::VT::MouseEncoding, enabled : Bool) : Nil
+        code = case mode
+               when Term::VT::MouseEncoding::Utf8 then 1005
+               when Term::VT::MouseEncoding::Sgr then 1006
+               when Term::VT::MouseEncoding::Urxvt then 1015
+               else nil
+               end
+        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
+      end
+    end
+  
+    module AppendMouseTracking
+      private def append_mouse_tracking(io : IO, mode : Term::VT::MouseTracking, enabled : Bool) : Nil
+        code = case mode
+               when Term::VT::MouseTracking::X10 then 9
+               when Term::VT::MouseTracking::Normal then 1000
+               when Term::VT::MouseTracking::Button then 1002
+               when Term::VT::MouseTracking::Any then 1003
+               else nil
+               end
+        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
       end
     end
   
@@ -102,7 +102,7 @@ module Interms
         end
       end
     end
-
+  
     module HandlePrefix
       private def handle_prefix : Nil
         key = STDIN.read_byte
@@ -214,13 +214,6 @@ module Interms
       end
     end
   
-
-    module TerminalReset
-      private def terminal_reset : String
-        "\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l"
-      end
-    end
-
     module ShowHelp
       private def show_help : Nil
         @display_mutex.synchronize do
@@ -298,6 +291,12 @@ module Interms
             end
           end
         end
+      end
+    end
+  
+    module TerminalReset
+      private def terminal_reset : String
+        "\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l"
       end
     end
   
