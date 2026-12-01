@@ -92,7 +92,7 @@ Applications that only need to interpret terminal output can use the
 headless entry point without requiring the session manager or opening a PTY:
 
 ~~~crystal
-require "interms_terminal"
+require "interms/terminal"
 
 terminal = IntermsTerminal::Terminal.new(
   rows: 24,
