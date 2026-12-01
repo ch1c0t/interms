@@ -17,7 +17,7 @@ describe "independent virtual terminal screens" do
     begin
       manager.start
       deadline = Time.instant + 5.seconds
-      until first.screen.contains?("ALPHAR") && second.screen.contains?("BETAG")
+      until first.screen.text.includes?("ALPHAR") && second.screen.text.includes?("BETAG")
         break if Time.instant >= deadline
         sleep 10.milliseconds
       end

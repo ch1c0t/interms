@@ -500,6 +500,79 @@ module Interms
     end
   end
 
+  class ScreenRenderer
+    module AppendColor
+      private def append_color(codes : Array(String), color : Term::VT::Color,
+                               extended : Int32, normal : Int32, bright : Int32) : Nil
+        case color.kind
+        when Term::VT::Color::Kind::Indexed
+          index = color.index.to_i
+          if index < 8
+            codes << (normal + index).to_s
+          elsif index < 16
+            codes << (bright + index - 8).to_s
+          else
+            codes.concat([extended.to_s, "5", index.to_s])
+          end
+        when Term::VT::Color::Kind::RGB
+          codes.concat([extended.to_s, "2", color.red.to_s, color.green.to_s, color.blue.to_s])
+        end
+      end
+    end
+
+    module Render
+      def render(screen : Term::VT::Screen) : String
+        String.build do |io|
+          io << "\e[0m\e[2J"
+          current_style = Term::VT::Style::DEFAULT
+          screen.rows.times do |row|
+            io << "\e[#{row + 1};1H"
+            screen.cols.times do |col|
+              cell = screen.cell(row, col)
+              next if cell.continuation
+              if cell.style != current_style
+                write_style(io, cell.style)
+                current_style = cell.style
+              end
+              io << cell.char
+              io << cell.extras if cell.extras
+            end
+          end
+          io << "\e[0m"
+          cursor = screen.cursor
+          io << (screen.cursor_visible? ? "\e[?25h" : "\e[?25l")
+          io << "\e[#{cursor[:row] + 1};#{cursor[:col] + 1}H"
+        end
+      end
+    end
+
+    module WriteStyle
+      private def write_style(io : IO, style : Term::VT::Style) : Nil
+        io << "\e[0m"
+        codes = [] of String
+        codes << "1" if style.bold
+        codes << "2" if style.dim
+        codes << "3" if style.italic
+        codes << "4" if style.underline
+        codes << "5" if style.blink
+        codes << "7" if style.inverse
+        codes << "8" if style.hidden
+        codes << "9" if style.strikethrough
+        append_color(codes, style.fg, 38, 30, 90)
+        append_color(codes, style.bg, 48, 40, 100)
+        io << "\e[#{codes.join(';')}m" unless codes.empty?
+      end
+    end
+
+    module ZZScreenRendererMethods
+      include Render
+      include WriteStyle
+      include AppendColor
+    end
+
+    include ZZScreenRendererMethods
+  end
+
   class SentinelFilter
     module Activate
       def activate : Bool
@@ -982,79 +1055,6 @@ module Interms
       @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
       initialize_screen
     end
-  end
-
-  class ScreenRenderer
-    module AppendColor
-      private def append_color(codes : Array(String), color : Term::VT::Color,
-                               extended : Int32, normal : Int32, bright : Int32) : Nil
-        case color.kind
-        when Term::VT::Color::Kind::Indexed
-          index = color.index.to_i
-          if index < 8
-            codes << (normal + index).to_s
-          elsif index < 16
-            codes << (bright + index - 8).to_s
-          else
-            codes.concat([extended.to_s, "5", index.to_s])
-          end
-        when Term::VT::Color::Kind::RGB
-          codes.concat([extended.to_s, "2", color.red.to_s, color.green.to_s, color.blue.to_s])
-        end
-      end
-    end
-
-    module Render
-      def render(screen : Term::VT::Screen) : String
-        String.build do |io|
-          io << "\e[0m\e[2J"
-          current_style = Term::VT::Style::DEFAULT
-          screen.rows.times do |row|
-            io << "\e[#{row + 1};1H"
-            screen.cols.times do |col|
-              cell = screen.cell(row, col)
-              next if cell.continuation
-              if cell.style != current_style
-                write_style(io, cell.style)
-                current_style = cell.style
-              end
-              io << cell.char
-              io << cell.extras if cell.extras
-            end
-          end
-          io << "\e[0m"
-          cursor = screen.cursor
-          io << (screen.cursor_visible? ? "\e[?25h" : "\e[?25l")
-          io << "\e[#{cursor[:row] + 1};#{cursor[:col] + 1}H"
-        end
-      end
-    end
-
-    module WriteStyle
-      private def write_style(io : IO, style : Term::VT::Style) : Nil
-        io << "\e[0m"
-        codes = [] of String
-        codes << "1" if style.bold
-        codes << "2" if style.dim
-        codes << "3" if style.italic
-        codes << "4" if style.underline
-        codes << "5" if style.blink
-        codes << "7" if style.inverse
-        codes << "8" if style.hidden
-        codes << "9" if style.strikethrough
-        append_color(codes, style.fg, 38, 30, 90)
-        append_color(codes, style.bg, 48, 40, 100)
-        io << "\e[#{codes.join(';')}m" unless codes.empty?
-      end
-    end
-
-    module ZZScreenRendererMethods
-      include Render
-      include WriteStyle
-      include AppendColor
-    end
-
-    include ZZScreenRendererMethods
   end
 
   class TerminalMode
