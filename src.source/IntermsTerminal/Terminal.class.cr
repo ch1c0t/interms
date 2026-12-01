@@ -154,27 +154,27 @@ struct Line
     String.build do |io|
       @cells.each do |cell|
         next if cell.continuation
-        cell_width = cell_width(cell)
-        if column + cell_width <= start_column
-          column += cell_width
+        column_width = cell_width(cell)
+        if column + column_width <= start_column
+          column += column_width
           next
         end
         if column < start_column
-          partial = {column + cell_width - start_column, width - written}.min
+          partial = {column + column_width - start_column, width - written}.min
           io << " " * partial
           written += partial
-        elsif written + cell_width <= width
+        elsif written + column_width <= width
           if cell.style != current_style
             append_style(io, cell.style)
             current_style = cell.style
           end
           io << cell.char
           io << cell.extras if cell.extras
-          written += cell_width
+          written += column_width
         else
           break
         end
-        column += cell_width
+        column += column_width
         break if written >= width
       end
       io << "\e[0m" unless current_style.default?
