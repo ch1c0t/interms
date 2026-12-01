@@ -21,11 +21,15 @@ bundle exec rake
 ~~~sh
 ./bin/interms
 ./bin/interms --shell bash --name builder --cwd /mnt/shared
+./bin/interms --name monitor -- htop
 ~~~
 
 By default, the CLI starts the shell named by `$SHELL`, falling back to
-`/bin/sh` when it is unset or empty. `--shell` overrides that choice. Shells
-created with `Ctrl+Space, c` use the active session's shell.
+`/bin/sh` when it is unset or empty. `--shell` overrides that choice. Pass
+`-- PROGRAM [ARG...]` to start a terminal program instead, for example
+`interms --name monitor -- htop`. Arguments after `--` are passed individually,
+not interpreted as shell syntax. Shells created with `Ctrl+Space, c` use the
+active session's shell.
 
 Press **Ctrl+Space** to open the session command menu:
 
@@ -63,6 +67,8 @@ manager = Interms::Manager.new(rows: 40, columns: 120)
 
 manager.add("shell", shell: :bash, cwd: Dir.current)
 manager.add("builder", shell: :bash, cwd: "/mnt/shared/grml-live-build")
+manager.add("monitor", command: ["htop"])
+manager.add("editor", command: ["nvim", "/etc/hosts"])
 
 # Or register a PTY::Session that the application configured itself.
 pty = PTY::Session.new(:bash, rows: 40, columns: 120, cwd: Dir.current)
@@ -122,18 +128,19 @@ active PTY, closing a session, and clean shutdown. Their source is
 
 ## Current rendering model and limitations
 
-Each session owns an independent PTY process and retains its output stream
-with internal control markers removed and prompts rendered as `$ `.
+Each session owns an independent PTY process. Shell sessions have prompts
+rendered as `$ `; process sessions forward the child TUI byte stream without
+rewriting its terminal control sequences.
 The initial frontend is a **pass-through terminal with transcript replay**:
 it forwards the active session's bytes to the outer terminal and replays a
 session's captured stream when switching back to it. This preserves ordinary
 ANSI colour output and commonly used cursor-control sequences when replayed.
 
-This is not yet a full virtual-terminal emulator. Complex full-screen
-programs that depend on terminal modes, mouse input, focus events, or exact
-independent screen state may not be restored perfectly after switching. A
-per-session VT screen model is a planned next layer; the manager and PTY
-lifecycle API do not depend on the current renderer.
+This is not yet a full virtual-terminal emulator. Interms resets common terminal
+modes and replays the selected session's output when switching. Complex
+full-screen programs that depend on mouse input, focus events, or exact
+independent screen state may not be restored perfectly; a per-session VT screen
+model is still needed for complete isolation.
 
 The output transcript is currently retained in memory for the lifetime of
 each session. Long-running sessions with large output can therefore consume
@@ -142,9 +149,9 @@ substantial memory.
 ## Design
 
 - `Interms::Manager` owns a registry of named `Interms::Session` objects.
-- Each `Interms::Session` owns one `PTY::Session` and an interactive child
-  shell. Input is written to that PTY, and output is captured through the
-  PTY session's streaming callback.
+- Each `Interms::Session` owns one `PTY::Session` and runs either an interactive
+  child shell or an argv-based foreground program. Input is written to that
+  PTY, and output is captured through the PTY session's streaming callback.
 - `Interms::Frontend` owns the outer terminal's raw mode, hotkeys, display,
   and resize detection. It does not own the sessions.
 - The library can be used without loading or starting the interactive

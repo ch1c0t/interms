@@ -24,7 +24,7 @@ module Interms
 
     module ClearScreen
       private def clear_screen : Nil
-        STDOUT.print("\e[0m\e[2J\e[H")
+        STDOUT.print("\e[0m\e[?25h\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l\e[?2004l\e[?1049l\e[2J\e[H\e[?1049h")
       end
     end
 
@@ -85,6 +85,7 @@ module Interms
       private def render_active : Nil
         clear_screen
         if session = @manager.active_session
+          STDOUT.print("\e[?1049l") if session.command
           STDOUT.print(session.output)
         else
           @writer.write_line("No active sessions. Press Ctrl+Space, c to create a shell or Ctrl+Space, q to quit.")
@@ -143,7 +144,7 @@ module Interms
           @running.set(false)
           @manager.stop
           mode.restore
-          STDOUT.print("\e[0m\e[?25h\e[?1049l\e[?2004l")
+          STDOUT.print("\e[0m\e[?25h\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l\e[?1049l\e[?2004l")
           STDOUT.flush
         end
       end
@@ -313,9 +314,10 @@ module Interms
       name : String,
       shell : String | Symbol = :sh,
       cwd : String? = nil,
-      environment : Hash(String, String) = {} of String => String
+      environment : Hash(String, String) = {} of String => String,
+      command : Array(String)? = nil
     ) : Session
-      add(Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd, environment: environment))
+      add(Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd, environment: environment, command: command))
     end
     
     # Register an Interms::Session that the application constructed itself.
@@ -507,7 +509,7 @@ module Interms
               break
             elsif prompt_index
               output << take_pending(prompt_index)
-              output << "$ "
+              output << @prompt_text
               take_pending(@prompt_marker.bytesize)
             else
               emit_safe_prefix(output)
@@ -531,7 +533,7 @@ module Interms
         @pending += chunk
         was_ready = @ready
         return "" unless @ready || activate
-        (was_ready ? "" : "$ ") + drain_pending
+        (was_ready ? "" : @prompt_text) + drain_pending
       end
     end
   
@@ -588,11 +590,12 @@ module Interms
   
     @prompt_marker : String
     @exit_marker : String
+    @prompt_text : String
     @pending = ""
     @ready = false
     @finished = false
     include ZZSentinelFilterMethods
-    def initialize(@prompt_marker : String, @exit_marker : String)
+    def initialize(@prompt_marker : String, @exit_marker : String, @prompt_text : String = "$ ")
     end
   end
 
@@ -630,9 +633,15 @@ module Interms
   
     module InteractiveCommandBuilder
       private def interactive_command : String
+        return interactive_program_command if @command
         prompt_literal = shell_literal(@prompt_marker)
         exit_literal = shell_literal(@exit_marker)
         "stty echo; INTERMS_PROMPT_MARKER=#{prompt_literal}; INTERMS_EXIT_MARKER=#{exit_literal}; export INTERMS_PROMPT_MARKER INTERMS_EXIT_MARKER; PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1; #{interactive_shell_command}; shell_status=$?; printf '%s' \"$INTERMS_EXIT_MARKER\"; exit \"$shell_status\""
+      end
+
+      private def interactive_program_command : String
+        argv = @command.not_nil!.map { |argument| shell_quote(argument) }.join(" ")
+        "printf '%s' #{shell_literal(@prompt_marker)}; #{argv}; program_status=$?; printf '%s' #{shell_literal(@exit_marker)}; exit \"$program_status\""
       end
     end
   
@@ -802,7 +811,7 @@ module Interms
         deadline = Time.instant + 10.seconds
         loop do
           current = state
-          return if current == :running
+          return if current == :running || (current == :exited && @output_filter.ready?)
           if current == :failed || current == :exited || current == :stopped
             raise "Session '#{@name}' failed to start: #{error || current}"
           end
@@ -876,6 +885,7 @@ module Interms
   
     getter name : String
     getter shell : String
+    getter command : Array(String)?
     @mutex = Sync::Mutex.new
     @state : Symbol = :created
     @exit_code : Int32? = nil
@@ -883,23 +893,33 @@ module Interms
     @output = IO::Memory.new
     @stopping = false
     @startup_paths = [] of String
+    @command : Array(String)? = nil
     
     include ZZSessionMethods
     
     def initialize(@name : String, shell : String | Symbol = :sh,
                     @rows : Int32 = 24, @columns : Int32 = 80,
                     cwd : String? = nil,
-                    environment : Hash(String, String) = {} of String => String)
+                    environment : Hash(String, String) = {} of String => String,
+                    command : Array(String)? = nil)
       validate_name
       raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-      @shell = shell.to_s
+      if argv = command
+        raise ArgumentError.new("Command argv must include an executable") if argv.empty? || argv.first.empty?
+        unless shell.to_s == "sh" || shell.to_s == "/bin/sh"
+          raise ArgumentError.new("Use either shell or command, not both")
+        end
+        @command = argv.dup
+        @shell = "/bin/sh"
+      else
+        @shell = shell.to_s
+      end
       pty_environment = environment.dup
       pty_environment["PS1"] = "$ "
-      # Preserve the outer terminal type for shell line editors and terminfo.
       @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, env: pty_environment, cwd: cwd)
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
-      @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
+      @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker, command.nil? ? "$ " : "")
     end
     
     def initialize(@name : String, @pty : PTY::Session, interactive_shell : String | Symbol = :sh)

@@ -2,7 +2,7 @@ private def wait_until_ready : Nil
   deadline = Time.instant + 10.seconds
   loop do
     current = state
-    return if current == :running
+    return if current == :running || (current == :exited && @output_filter.ready?)
     if current == :failed || current == :exited || current == :stopped
       raise "Session '#{@name}' failed to start: #{error || current}"
     end

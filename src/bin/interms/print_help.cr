@@ -2,12 +2,13 @@ HELP_MESSAGE = <<-S
 interms - switch between multiple interactive PTY sessions
 
 Usage:
-  interms [--name NAME] [--shell EXECUTABLE] [--cwd DIRECTORY]
+  interms [--name NAME] [--cwd DIRECTORY] [--shell EXECUTABLE] [-- PROGRAM [ARG...]]
 
 Options:
   --name NAME          Name of the initial session (default: shell)
   --shell EXECUTABLE   Interactive shell (default: $SHELL, or /bin/sh)
-  --cwd DIRECTORY     Initial working directory
+  --cwd DIRECTORY      Initial working directory
+  -- PROGRAM [ARG...] Run a terminal program instead of a shell
 
 Hotkeys (Ctrl+Space prefix):
   l     List sessions and select with 1–9
