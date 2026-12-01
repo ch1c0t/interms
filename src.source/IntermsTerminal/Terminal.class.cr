@@ -141,9 +141,9 @@ struct Line
     render_cells(start_column.clamp(0, Int32::MAX), width)
   end
 
-  def wrap(max_width : Int32) : Array(self)
+  def wrap(max_width : Int32) : Array(Line)
     raise ArgumentError.new("Width must be positive") if max_width <= 0
-    rows = [] of self
+    rows = [] of Line
     current = [] of Term::VT::Cell
     used = 0
     index = 0
