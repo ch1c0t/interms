@@ -1,23 +1,13 @@
-def render(screen : Term::VT::Screen) : String
+def render(screen : Term::VT::Screen, previous : Term::VT::Screen? = nil) : String
   String.build do |io|
-    io << "\e[0m\e[2J"
+    io << "\e[0m\e[2J\e[H" unless previous
     current_style = Term::VT::Style::DEFAULT
+    cells_changed = false
     screen.rows.times do |row|
-      io << "\e[#{row + 1};1H"
-      screen.cols.times do |col|
-        cell = screen.cell(row, col)
-        next if cell.continuation
-        if cell.style != current_style
-          write_style(io, cell.style)
-          current_style = cell.style
-        end
-        io << cell.char
-        io << cell.extras if cell.extras
-      end
+      current_style, changed = render_row(io, screen, previous, row, current_style)
+      cells_changed ||= changed
     end
-    io << "\e[0m"
-    cursor = screen.cursor
-    io << (screen.cursor_visible? ? "\e[?25h" : "\e[?25l")
-    io << "\e[#{cursor[:row] + 1};#{cursor[:col] + 1}H"
+    io << "\e[0m" if cells_changed
+    write_cursor(io, screen, previous, cells_changed)
   end
 end
