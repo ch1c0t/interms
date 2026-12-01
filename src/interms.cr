@@ -9,6 +9,7 @@ module Interms
   VERSION = "0.1.0"
 
   class Frontend
+
     module AddShell
       private def add_shell : Nil
         index = 2
@@ -23,9 +24,37 @@ module Interms
       end
     end
   
+    module AppendMouseEncoding
+      private def append_mouse_encoding(io : IO, mode : Term::VT::MouseEncoding, enabled : Bool) : Nil
+        code = case mode
+               when Term::VT::MouseEncoding::Utf8 then 1005
+               when Term::VT::MouseEncoding::Sgr then 1006
+               when Term::VT::MouseEncoding::Urxvt then 1015
+               else nil
+               end
+        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
+      end
+    end
+  
+    module AppendMouseTracking
+      private def append_mouse_tracking(io : IO, mode : Term::VT::MouseTracking, enabled : Bool) : Nil
+        code = case mode
+               when Term::VT::MouseTracking::X10 then 9
+               when Term::VT::MouseTracking::Normal then 1000
+               when Term::VT::MouseTracking::Button then 1002
+               when Term::VT::MouseTracking::Any then 1003
+               else nil
+               end
+        io << "\e[?#{code}#{enabled ? 'h' : 'l'}" if code
+      end
+    end
+  
     module ClearScreen
       private def clear_screen : Nil
-        STDOUT.print("\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l\e[2J\e[H")
+        @rendered_screen = nil
+        @rendered_session_name = nil
+        STDOUT.print(terminal_reset + "\e[2J\e[H")
+        STDOUT.flush
       end
     end
   
@@ -46,26 +75,31 @@ module Interms
           end
         end
         @manager.on_switch do |_session|
-          @display_mutex.synchronize { render_active unless @menu_open }
+          @display_mutex.synchronize { render_active(force: true) unless @menu_open }
         end
       end
     end
   
     module ConfigureTerminalModes
-      private def configure_terminal_modes(screen : Term::VT::Screen) : Nil
-        case screen.mouse_tracking
-        when Term::VT::MouseTracking::X10 then STDOUT.print("\e[?9h")
-        when Term::VT::MouseTracking::Normal then STDOUT.print("\e[?1000h")
-        when Term::VT::MouseTracking::Button then STDOUT.print("\e[?1002h")
-        when Term::VT::MouseTracking::Any then STDOUT.print("\e[?1003h")
+      private def configure_terminal_modes(screen : Term::VT::Screen,
+                                            previous : Term::VT::Screen?) : String
+        String.build do |io|
+          if previous.nil? || previous.mouse_tracking != screen.mouse_tracking
+            append_mouse_tracking(io, previous.mouse_tracking, false) if previous
+            append_mouse_tracking(io, screen.mouse_tracking, true)
+          end
+          if previous.nil? || previous.mouse_encoding != screen.mouse_encoding
+            append_mouse_encoding(io, previous.mouse_encoding, false) if previous
+            append_mouse_encoding(io, screen.mouse_encoding, true)
+          end
+          if previous.nil?
+            io << "\e[?1004h" if screen.focus_reporting?
+            io << "\e[?2004h" if screen.bracketed_paste?
+          else
+            io << (screen.focus_reporting? ? "\e[?1004h" : "\e[?1004l") if previous.focus_reporting? != screen.focus_reporting?
+            io << (screen.bracketed_paste? ? "\e[?2004h" : "\e[?2004l") if previous.bracketed_paste? != screen.bracketed_paste?
+          end
         end
-        case screen.mouse_encoding
-        when Term::VT::MouseEncoding::Utf8 then STDOUT.print("\e[?1005h")
-        when Term::VT::MouseEncoding::Sgr then STDOUT.print("\e[?1006h")
-        when Term::VT::MouseEncoding::Urxvt then STDOUT.print("\e[?1015h")
-        end
-        STDOUT.print("\e[?1004h") if screen.focus_reporting?
-        STDOUT.print("\e[?2004h") if screen.bracketed_paste?
       end
     end
   
@@ -98,16 +132,29 @@ module Interms
     end
   
     module RenderActive
-      private def render_active : Nil
-        clear_screen
-        if session = @manager.active_session
-          screen = session.screen
-          configure_terminal_modes(screen)
-          STDOUT.print(@screen_renderer.render(screen))
-        else
+      private def render_active(force : Bool = false) : Nil
+        session = @manager.active_session
+        unless session
+          clear_screen
           @writer.write_line("No active sessions. Press Ctrl+Space, c to create a shell or Ctrl+Space, q to quit.")
+          return
         end
-        STDOUT.flush
+        screen = session.screen
+        previous = @rendered_screen
+        full = force || previous.nil? || @rendered_session_name != session.name ||
+               previous.rows != screen.rows || previous.cols != screen.cols
+        previous = nil if full
+        output = String.build do |io|
+          io << terminal_reset if full
+          io << configure_terminal_modes(screen, previous)
+          io << @screen_renderer.render(screen, previous)
+        end
+        unless output.empty?
+          STDOUT.print("\e[?2026h#{output}\e[?2026l")
+          STDOUT.flush
+        end
+        @rendered_screen = screen
+        @rendered_session_name = session.name
       end
     end
   
@@ -161,7 +208,7 @@ module Interms
           @running.set(false)
           @manager.stop
           mode.restore
-          STDOUT.print("\e[0m\e[?25h\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l\e[?1049l\e[?2004l")
+          STDOUT.print(terminal_reset + "\e[?1049l")
           STDOUT.flush
         end
       end
@@ -240,10 +287,16 @@ module Interms
             if current != previous
               previous = current
               @manager.resize(current[0], current[1])
-              @display_mutex.synchronize { render_active unless @menu_open }
+              @display_mutex.synchronize { render_active(force: true) unless @menu_open }
             end
           end
         end
+      end
+    end
+  
+    module TerminalReset
+      private def terminal_reset : String
+        "\e[0m\e[?25h\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1004l\e[?2004l"
       end
     end
   
@@ -251,6 +304,9 @@ module Interms
       include Run
       include ConfigureCallbacks
       include ConfigureTerminalModes
+      include AppendMouseTracking
+      include AppendMouseEncoding
+      include TerminalReset
       include SpawnResizeMonitor
       include HandlePrefix
       include ShowSessionList
@@ -267,6 +323,8 @@ module Interms
     @display_mutex = Sync::Mutex.new
     @writer : TerminalWriter
     @screen_renderer : ScreenRenderer
+    @rendered_screen : Term::VT::Screen? = nil
+    @rendered_session_name : String? = nil
     @menu_open = false
     @running = Atomic(Bool).new(false)
     
@@ -521,33 +579,78 @@ module Interms
         end
       end
     end
-  
+
     module Render
-      def render(screen : Term::VT::Screen) : String
+      def render(screen : Term::VT::Screen, previous : Term::VT::Screen? = nil) : String
         String.build do |io|
-          io << "\e[0m\e[2J"
+          io << "\e[0m\e[2J\e[H" unless previous
           current_style = Term::VT::Style::DEFAULT
+          cells_changed = false
           screen.rows.times do |row|
-            io << "\e[#{row + 1};1H"
-            screen.cols.times do |col|
-              cell = screen.cell(row, col)
-              next if cell.continuation
-              if cell.style != current_style
-                write_style(io, cell.style)
-                current_style = cell.style
-              end
-              io << cell.char
-              io << cell.extras if cell.extras
-            end
+            current_style, changed = render_row(io, screen, previous, row, current_style)
+            cells_changed ||= changed
           end
-          io << "\e[0m"
-          cursor = screen.cursor
+          io << "\e[0m" if cells_changed
+          write_cursor(io, screen, previous, cells_changed)
+        end
+      end
+    end
+
+    module RenderRow
+      private def render_row(io : IO, screen : Term::VT::Screen, previous : Term::VT::Screen?,
+                            row : Int32, current_style : Term::VT::Style) : Tuple(Term::VT::Style, Bool)
+        changed = false
+        writing = false
+        col = 0
+        while col < screen.cols
+          cell = screen.cell(row, col)
+          if previous.nil? || !same_cell?(cell, previous.cell(row, col))
+            unless cell.continuation
+              io << "\e[#{row + 1};#{col + 1}H" unless writing
+              writing = true
+              current_style = write_cell(io, cell, current_style)
+              changed = true
+            end
+          else
+            writing = false
+          end
+          col += 1
+        end
+        {current_style, changed}
+      end
+    end
+
+    module SameCell
+      private def same_cell?(left : Term::VT::Cell, right : Term::VT::Cell) : Bool
+        left.char == right.char && left.style == right.style &&
+          left.width == right.width && left.continuation == right.continuation &&
+          left.extras == right.extras
+      end
+    end
+
+    module WriteCell
+      private def write_cell(io : IO, cell : Term::VT::Cell,
+                             current_style : Term::VT::Style) : Term::VT::Style
+        write_style(io, cell.style) if cell.style != current_style
+        io << cell.char
+        io << cell.extras if cell.extras
+        cell.style
+      end
+    end
+
+    module WriteCursor
+      private def write_cursor(io : IO, screen : Term::VT::Screen, previous : Term::VT::Screen?,
+                               cells_changed : Bool) : Nil
+        if previous.nil? || previous.cursor_visible? != screen.cursor_visible?
           io << (screen.cursor_visible? ? "\e[?25h" : "\e[?25l")
+        end
+        if previous.nil? || cells_changed || previous.cursor != screen.cursor
+          cursor = screen.cursor
           io << "\e[#{cursor[:row] + 1};#{cursor[:col] + 1}H"
         end
       end
     end
-  
+
     module WriteStyle
       private def write_style(io : IO, style : Term::VT::Style) : Nil
         io << "\e[0m"
@@ -565,13 +668,17 @@ module Interms
         io << "\e[#{codes.join(';')}m" unless codes.empty?
       end
     end
-  
+
     module ZZScreenRendererMethods
       include Render
+      include RenderRow
+      include SameCell
+      include WriteCell
+      include WriteCursor
       include WriteStyle
       include AppendColor
     end
-  
+
     include ZZScreenRendererMethods
   end
 

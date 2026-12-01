@@ -5,6 +5,6 @@ private def configure_callbacks : Nil
     end
   end
   @manager.on_switch do |_session|
-    @display_mutex.synchronize { render_active unless @menu_open }
+    @display_mutex.synchronize { render_active(force: true) unless @menu_open }
   end
 end

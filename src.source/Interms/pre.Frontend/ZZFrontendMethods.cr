@@ -1,6 +1,9 @@
 include Run
 include ConfigureCallbacks
 include ConfigureTerminalModes
+include AppendMouseTracking
+include AppendMouseEncoding
+include TerminalReset
 include SpawnResizeMonitor
 include HandlePrefix
 include ShowSessionList
