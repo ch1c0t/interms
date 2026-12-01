@@ -157,7 +157,7 @@ struct Line
 
       width = cell_width(cell)
       if used > 0 && used + width > max_width
-        rows << self.new(current)
+        rows << Line.new(current)
         current = [] of Term::VT::Cell
         used = 0
       end
@@ -167,7 +167,7 @@ struct Line
       index += width
     end
 
-    rows << self.new(current)
+    rows << Line.new(current)
     rows
   end
 
