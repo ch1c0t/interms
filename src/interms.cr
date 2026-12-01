@@ -16,7 +16,8 @@ module Interms
           break unless names.includes?("shell-#{index}")
           index += 1
         end
-        session = @manager.add("shell-#{index}", shell: :sh, cwd: Dir.current)
+        shell = @manager.active_session.try(&.shell) || ENV["SHELL"]? || "/bin/sh"
+        session = @manager.add("shell-#{index}", shell: shell, cwd: Dir.current)
         @manager.select(session.name)
       end
     end
@@ -637,30 +638,23 @@ module Interms
   
     module InteractiveShellCommandBuilder
       private def interactive_shell_command : String
-        case File.basename(@shell_command)
+        case File.basename(@shell)
         when "bash"
           rc_path = File.join(Dir.tempdir, "interms-bash-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}.rc")
           File.write(rc_path, "if [ -r \"$HOME/.bashrc\" ]; then . \"$HOME/.bashrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\nexport PS1\n")
           @startup_paths << rc_path
-          "#{shell_quote(@shell_command)} --rcfile #{shell_quote(rc_path)} -i"
+          "#{shell_quote(@shell)} --rcfile #{shell_quote(rc_path)} -i"
         when "zsh"
-          rc_directory = File.join(Dir.tempdir, "interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
-          Dir.mkdir(rc_directory)
-          zshenv = "if [ -r \"$HOME/.zshenv\" ]; then source \"$HOME/.zshenv\"; fi\nZDOTDIR='#{rc_directory}'; export ZDOTDIR\n"
-          zshrc = "ZDOTDIR=\"$HOME\"; export ZDOTDIR\nif [ -r \"$HOME/.zshrc\" ]; then source \"$HOME/.zshrc\"; fi\nPS1=\"$INTERMS_PROMPT_MARKER\"\n"
-          File.write(File.join(rc_directory, ".zshenv"), zshenv)
-          File.write(File.join(rc_directory, ".zshrc"), zshrc)
-          @startup_paths << rc_directory
-          "ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell_command)} -i"
+          zsh_shell_command
         when "fish"
           init_command = "function fish_prompt; printf '%s' \"$INTERMS_PROMPT_MARKER\"; end"
-          "#{shell_quote(@shell_command)} --no-config -i -C #{shell_quote(init_command)}"
+          "#{shell_quote(@shell)} --no-config -i -C #{shell_quote(init_command)}"
         else
-          "#{shell_quote(@shell_command)} -i"
+          "#{shell_quote(@shell)} -i"
         end
       end
     end
-  
+
     module OutputAccessor
       # Display output with internal sentinels removed and prompts rendered as "$ ".
       def output : String
@@ -825,6 +819,37 @@ module Interms
       end
     end
   
+    module ZShellCommand
+      private def zsh_shell_command : String
+        home = ENV["HOME"]? || Dir.tempdir
+        rc_directory = File.join(home, ".interms-zsh-#{Process.pid}-#{Random.rand(1_i64..Int64::MAX)}")
+        Dir.mkdir(rc_directory, 0o700)
+        File.write(File.join(rc_directory, ".zshenv"), zsh_startup_env(rc_directory))
+        File.write(File.join(rc_directory, ".zshrc"), zsh_startup_rc)
+        @startup_paths << rc_directory
+        "INTERMS_INITIAL_ZDOTDIR=\"${INTERMS_INITIAL_ZDOTDIR:-${ZDOTDIR:-$HOME}}\"; export INTERMS_INITIAL_ZDOTDIR; ZDOTDIR=#{shell_quote(rc_directory)} #{shell_quote(@shell)} -i"
+      end
+    end
+
+    module ZStartupEnv
+      private def zsh_startup_env(rc_directory : String) : String
+        "INTERMS_INITIAL_ZDOTDIR=\"${INTERMS_INITIAL_ZDOTDIR:-$HOME}\"; " +
+          "ZDOTDIR=\"$INTERMS_INITIAL_ZDOTDIR\"; export ZDOTDIR\n" +
+          "if [ -r \"$ZDOTDIR/.zshenv\" ]; then source \"$ZDOTDIR/.zshenv\"; fi\n" +
+          "INTERMS_USER_ZDOTDIR=\"${ZDOTDIR:-$INTERMS_INITIAL_ZDOTDIR}\"\n" +
+          "export INTERMS_USER_ZDOTDIR\n" +
+          "ZDOTDIR=#{shell_quote(rc_directory)}; export ZDOTDIR\n"
+      end
+    end
+
+    module ZStartupRc
+      private def zsh_startup_rc : String
+        "ZDOTDIR=\"$INTERMS_USER_ZDOTDIR\"; export ZDOTDIR\n" +
+          "if [ -r \"$ZDOTDIR/.zshrc\" ]; then source \"$ZDOTDIR/.zshrc\"; fi\n" +
+          "PS1=\"$INTERMS_PROMPT_MARKER\"; export PS1\n"
+      end
+    end
+
     module ZZSessionMethods
       include ValidateName
       include PtyAccessor
@@ -839,6 +864,9 @@ module Interms
       include StopSession
       include InteractiveCommandBuilder
       include InteractiveShellCommandBuilder
+      include ZShellCommand
+      include ZStartupEnv
+      include ZStartupRc
       include CleanupStartupPaths
       include ShellQuoter
       include RunInteractiveShell
@@ -847,6 +875,7 @@ module Interms
     end
   
     getter name : String
+    getter shell : String
     @mutex = Sync::Mutex.new
     @state : Symbol = :created
     @exit_code : Int32? = nil
@@ -863,10 +892,11 @@ module Interms
                     environment : Hash(String, String) = {} of String => String)
       validate_name
       raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-      @shell_command = shell.to_s
+      @shell = shell.to_s
       pty_environment = environment.dup
       pty_environment["PS1"] = "$ "
-      @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
+      # Preserve the outer terminal type for shell line editors and terminfo.
+      @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, env: pty_environment, cwd: cwd)
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
@@ -876,7 +906,7 @@ module Interms
       validate_name
       @rows, @columns = @pty.rows, @pty.columns
       raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-      @shell_command = interactive_shell.to_s
+      @shell = interactive_shell.to_s
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)

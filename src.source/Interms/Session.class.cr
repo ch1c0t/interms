@@ -1,4 +1,5 @@
 getter name : String
+getter shell : String
 @mutex = Sync::Mutex.new
 @state : Symbol = :created
 @exit_code : Int32? = nil
@@ -15,10 +16,11 @@ def initialize(@name : String, shell : String | Symbol = :sh,
                 environment : Hash(String, String) = {} of String => String)
   validate_name
   raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-  @shell_command = shell.to_s
+  @shell = shell.to_s
   pty_environment = environment.dup
   pty_environment["PS1"] = "$ "
-  @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, name: @name, env: pty_environment, cwd: cwd)
+  # Preserve the outer terminal type for shell line editors and terminfo.
+  @pty = PTY::Session.new(:sh, rows: @rows, columns: @columns, env: pty_environment, cwd: cwd)
   @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
@@ -28,7 +30,7 @@ def initialize(@name : String, @pty : PTY::Session, interactive_shell : String |
   validate_name
   @rows, @columns = @pty.rows, @pty.columns
   raise ArgumentError.new("Rows and columns must be positive") if @rows <= 0 || @columns <= 0
-  @shell_command = interactive_shell.to_s
+  @shell = interactive_shell.to_s
   @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
   @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)

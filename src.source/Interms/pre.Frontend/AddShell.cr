@@ -5,6 +5,7 @@ private def add_shell : Nil
     break unless names.includes?("shell-#{index}")
     index += 1
   end
-  session = @manager.add("shell-#{index}", shell: :sh, cwd: Dir.current)
+  shell = @manager.active_session.try(&.shell) || ENV["SHELL"]? || "/bin/sh"
+  session = @manager.add("shell-#{index}", shell: shell, cwd: Dir.current)
   @manager.select(session.name)
 end
