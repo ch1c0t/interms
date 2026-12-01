@@ -967,6 +967,7 @@ module Interms
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker, command.nil? ? "$ " : "")
+      @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
       initialize_screen
     end
     
@@ -978,6 +979,7 @@ module Interms
       @prompt_marker = "__INTERMS_PROMPT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @exit_marker = "__INTERMS_EXIT_#{Process.pid}_#{Random.rand(1_i64..Int64::MAX)}__"
       @output_filter = SentinelFilter.new(@prompt_marker, @exit_marker)
+      @screen = Term::VT::Screen.new(rows: @rows, cols: @columns)
       initialize_screen
     end
   end
