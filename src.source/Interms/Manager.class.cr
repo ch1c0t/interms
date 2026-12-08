@@ -6,6 +6,7 @@
 @columns : Int32
 @started = false
 @stopped = false
+@start_policies = {} of String => Symbol
 @output_callback : Proc(Session, String, Nil)? = nil
 @switch_callback : Proc(Session, Nil)? = nil
 
@@ -51,18 +52,29 @@ def active_name : String?
   @mutex.synchronize { @active_name }
 end
 
+# Register a named shell or foreground TUI executable.
+#
+# :eager starts the session with the manager. :on_select starts it the first
+# time it becomes active. Eager startup is the default so background views
+# continue consuming their event sources while another view is selected.
 def add(
   name : String,
   shell : String | Symbol = :sh,
   cwd : String? = nil,
   environment : Hash(String, String) = {} of String => String,
-  command : Array(String)? = nil
+  command : Array(String)? = nil,
+  start : Symbol = :eager
 ) : Session
-  add(Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd, environment: environment, command: command))
+  add(
+    Session.new(name, shell: shell, rows: @rows, columns: @columns, cwd: cwd,
+                environment: environment, command: command),
+    start: start
+  )
 end
 
 # Register an Interms::Session that the application constructed itself.
-def add(created : Session) : Session
+def add(created : Session, start : Symbol = :eager) : Session
+  policy = validate_start_policy(start)
   name = created.name
   start_now = false
   became_active = false
@@ -72,12 +84,13 @@ def add(created : Session) : Session
     raise ArgumentError.new("Session already exists: #{name}") if @sessions.has_key?(name)
 
     @sessions[name] = created
+    @start_policies[name] = policy
     @order << name
     if @active_name.nil?
       @active_name = name
       became_active = true
     end
-    start_now = @started
+    start_now = @started && (policy == :eager || became_active)
   end
 
   begin
@@ -87,6 +100,7 @@ def add(created : Session) : Session
   rescue ex
     @mutex.synchronize do
       @sessions.delete(name)
+      @start_policies.delete(name)
       @order.delete(name)
       @active_name = @order.first? if @active_name == name
     end
@@ -104,13 +118,18 @@ def add(
   add(Session.new(name, pty, interactive_shell))
 end
 
-
 def start : self
   configured = @mutex.synchronize do
     raise "Manager has been stopped" if @stopped
     return self if @started
     @started = true
-    @order.compact_map { |name| @sessions[name]? }
+    @order.compact_map do |name|
+      session = @sessions[name]?
+      policy = @start_policies[name]? || :eager
+      if session && (policy == :eager || name == @active_name) && session.state == :created
+        session
+      end
+    end
   end
 
   begin
@@ -124,15 +143,14 @@ def start : self
 end
 
 def select(name : String) : Session
-  selected = @mutex.synchronize do
-    @sessions[name]? || raise ArgumentError.new("Unknown session: #{name}")
-  end
-
-  changed = @mutex.synchronize do
+  selected, changed, should_start = @mutex.synchronize do
+    session = @sessions[name]? || raise ArgumentError.new("Unknown session: #{name}")
     previous = @active_name
     @active_name = name
-    previous != name
+    {session, previous != name, @started && session.state == :created}
   end
+
+  selected.start(output_handler) if should_start
   notify_switch(selected) if changed
   selected
 end
@@ -169,6 +187,7 @@ def remove(name : String) : Session?
     removed = @sessions.delete(name)
     return nil unless removed
 
+    @start_policies.delete(name)
     index = @order.index(name) || 0
     @order.delete_at(index)
     if @active_name == name
@@ -194,6 +213,15 @@ def stop : Nil
   configured.reverse_each { |session| session.stop }
 end
 
+private def validate_start_policy(policy : Symbol) : Symbol
+  case policy
+  when :eager, :on_select
+    policy
+  else
+    raise ArgumentError.new("Start policy must be :eager or :on_select")
+  end
+end
+
 private def select_relative(direction : Int32) : Session?
   selected = @mutex.synchronize do
     return nil if @order.empty?
@@ -203,6 +231,9 @@ private def select_relative(direction : Int32) : Session?
     @sessions[@active_name.not_nil!]
   end
 
+  if selected && selected.state == :created && started?
+    selected.start(output_handler)
+  end
   notify_switch(selected) if selected
   selected
 end
