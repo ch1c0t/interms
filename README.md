@@ -121,6 +121,36 @@ their cell styles are not retained in snapshots; visible-screen rows preserve
 their full cell styles. Grapheme clusters such as ZWJ emoji remain subject to
 the documented `term-vt` limitation.
 
+
+### Composing independent terminal views
+
+A TUI can be composed from separate foreground executables. Each executable
+owns its own data source, state, and rendering; Interms owns the PTY lifecycle,
+terminal screen, input routing, resizing, and navigation between them.
+
+```crystal
+require "interms"
+
+manager = Interms::Manager.new(rows: 40, columns: 120)
+manager.add("transcript", command: ["my-app.output.transcript"])
+manager.add("list", command: ["my-app.output.list"])
+manager.add("help", command: ["my-app.output.help"], start: :on_select)
+
+Interms::Frontend.new(manager).run
+```
+
+By default, registered views start together and continue running in the
+background while another view is selected. This is useful when each view
+maintains its own subscription to a live event source. Use
+`start: :on_select` for views that should start only when first selected.
+A view started on selection remains alive when it is no longer active, so its
+screen and application state are retained.
+
+The frontend switches views with **Ctrl+Space**, followed by **n** or **p** for
+the next or previous view, or **1–9** to select a view directly. The session
+list is available with **Ctrl+Space, l**. Applications keep their own
+application-specific key bindings inside each view process.
+
 ## Acceptance tests
 
 The end-to-end scenario uses [scen](https://github.com/ch1c0t/scen) from its
