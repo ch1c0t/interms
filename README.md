@@ -121,6 +121,37 @@ their cell styles are not retained in snapshots; visible-screen rows preserve
 their full cell styles. Grapheme clusters such as ZWJ emoji remain subject to
 the documented `term-vt` limitation.
 
+## Composing multi-view TUIs
+
+A manager can also compose an application from independent foreground TUI
+processes. Register each view as a named command session, then use the same
+manager and frontend to own their lifecycles, terminal screens, input routing,
+and navigation:
+
+~~~crystal
+require "interms"
+
+manager = Interms::Manager.new(rows: 40, columns: 120)
+manager.add("transcript", command: ["myapp.view.transcript"])
+manager.add("list", command: ["myapp.view.list"])
+manager.add("help", command: ["myapp.view.help"])
+
+Interms::Frontend.new(manager).run
+~~~
+
+Each command is launched as an argv array in its own PTY; it is not evaluated
+as shell syntax. Each process owns its view state and renders to its own
+terminal screen. All configured views start when the manager starts, and
+inactive views continue running and retain their screens. Input is forwarded
+to the selected view. The frontend provides session navigation and resizes all
+managed views when the outer terminal changes size.
+
+This is useful when views have different responsibilities or dependencies:
+they can be built, tested, and replaced independently without each
+application reimplementing terminal switching and process lifecycle
+management. The manager does not own application data distribution; each
+view should subscribe to its own source or to an appropriate broadcast stream.
+
 ## Acceptance tests
 
 The end-to-end scenario uses [scen](https://github.com/ch1c0t/scen) from its
