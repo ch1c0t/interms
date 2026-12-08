@@ -95,4 +95,42 @@ describe Interms::Manager do
     session.resize(40, 120)
     session.state.should eq(:created)
   end
+
+  it "starts eager views with the manager and on-select views when selected" do
+    manager = Interms::Manager.new
+    eager = manager.add("transcript", command: ["/bin/sh", "-c", "printf transcript"])
+    lazy = manager.add("list", command: ["/bin/sh", "-c", "printf list"], start: :on_select)
+
+    manager.start
+
+    eager.state.should_not eq(:created)
+    lazy.state.should eq(:created)
+
+    manager.select("list")
+    lazy.state.should_not eq(:created)
+    manager.stop
+  end
+
+  it "starts eager views added after the manager has started" do
+    manager = Interms::Manager.new
+    manager.add("active", command: ["/bin/sh", "-c", "printf active"])
+    manager.start
+
+    lazy = manager.add("lazy", command: ["/bin/sh", "-c", "printf lazy"], start: :on_select)
+    eager = manager.add("eager", command: ["/bin/sh", "-c", "printf eager"])
+
+    lazy.state.should eq(:created)
+    eager.state.should_not eq(:created)
+
+    manager.select("lazy")
+    lazy.state.should_not eq(:created)
+    manager.stop
+  end
+
+  it "rejects unsupported view startup policies" do
+    manager = Interms::Manager.new
+    expect_raises(ArgumentError) do
+      manager.add("view", command: ["/bin/true"], start: :manual)
+    end
+  end
 end
