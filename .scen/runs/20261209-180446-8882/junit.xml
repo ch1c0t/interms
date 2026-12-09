@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="scen" tests="3" failures="2" errors="0" skipped="0" time="27.583">
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance starts, switches, resizes, and closes shell sessions" time="9.583">
+  </testcase>
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance runs a terminal program as the initial session" time="5.953">
+    <failure type="Scen::TUI::ExpectationError" message="Expected terminal interms-program to show &quot;INTERMS_TUI_READY&quot;.
+Terminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt">Expected terminal interms-program to show &quot;INTERMS_TUI_READY&quot;.
+Terminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt</failure>
+  </testcase>
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell" time="11.694">
+    <failure type="RuntimeError" message="Expected terminal interms-zsh to show &quot;$ &quot;.
+Terminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt
+Interms stderr:
+
+compaudit:
+">Expected terminal interms-zsh to show &quot;$ &quot;.
+Terminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt
+Interms stderr:
+
+compaudit:
+</failure>
+  </testcase>
+</testsuite>

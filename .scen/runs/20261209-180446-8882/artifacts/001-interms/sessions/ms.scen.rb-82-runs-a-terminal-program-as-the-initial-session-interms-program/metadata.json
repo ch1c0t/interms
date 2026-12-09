@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-09T18:05:01.799294Z",
+  "session": "interms-program",
+  "terminal": {
+    "columns": 100,
+    "rows": 32
+  },
+  "expected": [
+    "INTERMS_TUI_READY"
+  ],
+  "process_alive": true,
+  "timeout_ms": 5000,
+  "cwd": "/home/om/sources/crystal/interms",
+  "command": "./bin/interms",
+  "environment_keys": []
+}

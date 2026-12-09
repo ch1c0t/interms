@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "run": {
+    "id": "20261209-180446-8882",
+    "status": "failed",
+    "started_at": "2026-12-09T18:04:46.749535Z",
+    "finished_at": "2026-12-09T18:05:14.334894Z",
+    "duration_ms": 27585,
+    "scen_version": "0.1.0",
+    "ruby_version": "3.4.10",
+    "platform": "x86_64-linux"
+  },
+  "summary": {
+    "files": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    },
+    "scenarios": {
+      "total": 3,
+      "passed": 1,
+      "failed": 2,
+      "pending": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    },
+    "steps": {
+      "total": 18,
+      "passed": 11,
+      "failed": 2,
+      "pending": 0,
+      "skipped": 5,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    }
+  },
+  "files": [
+    {
+      "path": "scen/interms.scen.rb",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 27583,
+      "started_at": "2026-12-09T18:04:46.749858Z",
+      "finished_at": "2026-12-09T18:05:14.332813Z",
+      "error": null,
+      "log": "logs/001-interms.log",
+      "events": "events/001-interms.jsonl",
+      "artifacts_directory": "artifacts/001-interms",
+      "scenarios": [
+        {
+          "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+          "description": "Interms interactive acceptance starts, switches, resizes, and closes shell sessions",
+          "status": "passed",
+          "duration_ms": 9583,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 13
+          },
+          "started_at": "2026-12-09T18:04:47.090567Z",
+          "finished_at": "2026-12-09T18:04:56.673793Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-1",
+              "description": "start the actual Interms CLI in a pseudo-terminal",
+              "status": "passed",
+              "duration_ms": 345,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 14
+              },
+              "started_at": "2026-12-09T18:04:47.090747Z",
+              "finished_at": "2026-12-09T18:04:47.435285Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-2",
+              "description": "execute a command in the initial shell",
+              "status": "passed",
+              "duration_ms": 124,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 20
+              },
+              "started_at": "2026-12-09T18:04:48.245377Z",
+              "finished_at": "2026-12-09T18:04:48.362526Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-3",
+              "description": "create a second shell with Ctrl+Space then c",
+              "status": "passed",
+              "duration_ms": 331,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 25
+              },
+              "started_at": "2026-12-09T18:04:49.175641Z",
+              "finished_at": "2026-12-09T18:04:49.499473Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-4",
+              "description": "open the session list and verify aligned rows",
+              "status": "passed",
+              "duration_ms": 150,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 31
+              },
+              "started_at": "2026-12-09T18:04:50.319815Z",
+              "finished_at": "2026-12-09T18:04:50.454335Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-5",
+              "description": "open and close the help screen",
+              "status": "passed",
+              "duration_ms": 30,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 43
+              },
+              "started_at": "2026-12-09T18:04:51.266879Z",
+              "finished_at": "2026-12-09T18:04:51.289892Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-6",
+              "description": "switch to the previous shell and verify output is retained",
+              "status": "passed",
+              "duration_ms": 19,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 50
+              },
+              "started_at": "2026-12-09T18:04:52.100957Z",
+              "finished_at": "2026-12-09T18:04:52.114218Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-7",
+              "description": "switch to the next shell and verify output is retained",
+              "status": "passed",
+              "duration_ms": 16,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 56
+              },
+              "started_at": "2026-12-09T18:04:52.926208Z",
+              "finished_at": "2026-12-09T18:04:52.935262Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-8",
+              "description": "propagate a terminal resize to the active shell PTY",
+              "status": "passed",
+              "duration_ms": 130,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 61
+              },
+              "started_at": "2026-12-09T18:04:53.745660Z",
+              "finished_at": "2026-12-09T18:04:53.870012Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-9",
+              "description": "close the active shell and return to the first session",
+              "status": "passed",
+              "duration_ms": 249,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 67
+              },
+              "started_at": "2026-12-09T18:04:54.686730Z",
+              "finished_at": "2026-12-09T18:04:54.929125Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-10",
+              "description": "quit Interms and wait for its PTY process to exit",
+              "status": "passed",
+              "duration_ms": 120,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 77
+              },
+              "started_at": "2026-12-09T18:04:55.740850Z",
+              "finished_at": "2026-12-09T18:04:55.854347Z",
+              "error": null
+            }
+          ],
+          "error": null
+        },
+        {
+          "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+          "description": "Interms interactive acceptance runs a terminal program as the initial session",
+          "status": "failed",
+          "duration_ms": 5953,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 82
+          },
+          "started_at": "2026-12-09T18:04:56.673994Z",
+          "finished_at": "2026-12-09T18:05:02.627466Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-1",
+              "description": "start an argv-based TUI process",
+              "status": "failed",
+              "duration_ms": 5133,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 83
+              },
+              "started_at": "2026-12-09T18:04:56.674270Z",
+              "finished_at": "2026-12-09T18:05:01.807748Z",
+              "error": {
+                "class": "Scen::TUI::ExpectationError",
+                "message": "Expected terminal interms-program to show \"INTERMS_TUI_READY\".\nTerminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt",
+                "backtrace": [
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/tui/session.rb:97:in 'Scen::TUI::Session#expect_visible'",
+                  "/home/om/sources/crystal/interms/scen/interms.scen.rb:90:in 'block (3 levels) in <top (required)>'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+                  "-e:1:in '<main>'"
+                ],
+                "expected": [
+                  "INTERMS_TUI_READY"
+                ],
+                "session": "interms-program",
+                "timeout_ms": 5000,
+                "artifacts": [
+                  {
+                    "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt",
+                    "description": "screen",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt",
+                    "description": "screen raw",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json",
+                    "description": "metadata json",
+                    "media_type": "application/json"
+                  },
+                  {
+                    "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt",
+                    "description": "scrollback",
+                    "media_type": "text/plain"
+                  }
+                ],
+                "cause": {
+                  "class": "Timeout::Error",
+                  "message": "condition was not met"
+                }
+              }
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-2",
+              "description": "forward keyboard input and observe the program exit",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 93
+              },
+              "started_at": null,
+              "finished_at": "2026-12-09T18:05:01.812489Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-3",
+              "description": "create a shell after the terminal program exits",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 98
+              },
+              "started_at": null,
+              "finished_at": "2026-12-09T18:05:01.812531Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-4",
+              "description": "quit Interms after the program session has exited",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 104
+              },
+              "started_at": null,
+              "finished_at": "2026-12-09T18:05:01.812554Z",
+              "error": null
+            }
+          ],
+          "error": {
+            "class": "Scen::TUI::ExpectationError",
+            "message": "Expected terminal interms-program to show \"INTERMS_TUI_READY\".\nTerminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt",
+            "backtrace": [
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/tui/session.rb:97:in 'Scen::TUI::Session#expect_visible'",
+              "/home/om/sources/crystal/interms/scen/interms.scen.rb:90:in 'block (3 levels) in <top (required)>'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+              "-e:1:in '<main>'"
+            ],
+            "expected": [
+              "INTERMS_TUI_READY"
+            ],
+            "session": "interms-program",
+            "timeout_ms": 5000,
+            "artifacts": [
+              {
+                "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt",
+                "description": "screen",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt",
+                "description": "screen raw",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json",
+                "description": "metadata json",
+                "media_type": "application/json"
+              },
+              {
+                "path": "sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt",
+                "description": "scrollback",
+                "media_type": "text/plain"
+              }
+            ],
+            "cause": {
+              "class": "Timeout::Error",
+              "message": "condition was not met"
+            }
+          }
+        },
+        {
+          "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+          "description": "Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell",
+          "status": "failed",
+          "duration_ms": 11694,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 110
+          },
+          "started_at": "2026-12-09T18:05:02.627672Z",
+          "finished_at": "2026-12-09T18:05:14.321533Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-1",
+              "description": "prepare an isolated XDG-style Zsh configuration",
+              "status": "passed",
+              "duration_ms": 23,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 111
+              },
+              "started_at": "2026-12-09T18:05:02.627798Z",
+              "finished_at": "2026-12-09T18:05:02.650629Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-2",
+              "description": "start Interms with Zsh and inspect its ZLE binding",
+              "status": "failed",
+              "duration_ms": 10051,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 137
+              },
+              "started_at": "2026-12-09T18:05:03.451303Z",
+              "finished_at": "2026-12-09T18:05:13.501889Z",
+              "error": {
+                "class": "RuntimeError",
+                "message": "Expected terminal interms-zsh to show \"$ \".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt\nInterms stderr:\n\ncompaudit:\n",
+                "backtrace": [
+                  "/home/om/sources/crystal/interms/scen/interms.scen.rb:151:in 'block (3 levels) in <top (required)>'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+                  "-e:1:in '<main>'"
+                ],
+                "cause": {
+                  "class": "Scen::TUI::ExpectationError",
+                  "message": "Expected terminal interms-zsh to show \"$ \".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt"
+                }
+              }
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-3",
+              "description": "create a second Zsh shell and invoke the same binding",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 163
+              },
+              "started_at": null,
+              "finished_at": "2026-12-09T18:05:13.506138Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-4",
+              "description": "quit the Zsh sessions",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "/home/om/sources/crystal/interms/scen/interms.scen.rb",
+                "line": 169
+              },
+              "started_at": null,
+              "finished_at": "2026-12-09T18:05:13.506191Z",
+              "error": null
+            }
+          ],
+          "error": {
+            "class": "RuntimeError",
+            "message": "Expected terminal interms-zsh to show \"$ \".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt\nInterms stderr:\n\ncompaudit:\n",
+            "backtrace": [
+              "/home/om/sources/crystal/interms/scen/interms.scen.rb:151:in 'block (3 levels) in <top (required)>'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-cad5c8cb7ba0/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+              "-e:1:in '<main>'"
+            ],
+            "cause": {
+              "class": "Scen::TUI::ExpectationError",
+              "message": "Expected terminal interms-zsh to show \"$ \".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    "artifacts/001-interms/sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json",
+    "artifacts/001-interms/sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt",
+    "artifacts/001-interms/sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt",
+    "artifacts/001-interms/sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt"
+  ]
+}
