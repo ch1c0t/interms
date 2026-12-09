@@ -8,7 +8,7 @@ GIT
 
 GIT
   remote: https://github.com/ch1c0t/scen.git
-  revision: e2038a552d729bca22bbe26991df1be74470dac9
+  revision: cad5c8cb7ba0e4fbadd3ad6de8086738aad53888
   branch: main
   specs:
     scen (0.1.0)
