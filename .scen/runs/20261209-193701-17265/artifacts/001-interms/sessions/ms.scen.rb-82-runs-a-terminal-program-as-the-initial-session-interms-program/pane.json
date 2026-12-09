@@ -1,0 +1,11 @@
+{
+  "pid": 17943,
+  "tty": "/dev/pts/9",
+  "current_command": "./bin/interms",
+  "dead": false,
+  "exit_status": null,
+  "current_path": "/home/om/sources/crystal/interms",
+  "width": 100,
+  "height": 32,
+  "alternate_screen_active": true
+}
