@@ -1,1 +1,0 @@
-require "../interms_terminal"
