@@ -9,7 +9,6 @@ module Interms
   VERSION = "0.1.0"
 
   class Frontend
-
     module AddShell
       private def add_shell : Nil
         index = 2
@@ -579,7 +578,7 @@ module Interms
         end
       end
     end
-
+  
     module Render
       def render(screen : Term::VT::Screen, previous : Term::VT::Screen? = nil) : String
         String.build do |io|
@@ -595,7 +594,7 @@ module Interms
         end
       end
     end
-
+  
     module RenderRow
       private def render_row(io : IO, screen : Term::VT::Screen, previous : Term::VT::Screen?,
                             row : Int32, current_style : Term::VT::Style) : Tuple(Term::VT::Style, Bool)
@@ -619,7 +618,7 @@ module Interms
         {current_style, changed}
       end
     end
-
+  
     module SameCell
       private def same_cell?(left : Term::VT::Cell, right : Term::VT::Cell) : Bool
         left.char == right.char && left.style == right.style &&
@@ -627,7 +626,7 @@ module Interms
           left.extras == right.extras
       end
     end
-
+  
     module WriteCell
       private def write_cell(io : IO, cell : Term::VT::Cell,
                              current_style : Term::VT::Style) : Term::VT::Style
@@ -637,7 +636,7 @@ module Interms
         cell.style
       end
     end
-
+  
     module WriteCursor
       private def write_cursor(io : IO, screen : Term::VT::Screen, previous : Term::VT::Screen?,
                                cells_changed : Bool) : Nil
@@ -650,7 +649,7 @@ module Interms
         end
       end
     end
-
+  
     module WriteStyle
       private def write_style(io : IO, style : Term::VT::Style) : Nil
         io << "\e[0m"
@@ -668,7 +667,7 @@ module Interms
         io << "\e[#{codes.join(';')}m" unless codes.empty?
       end
     end
-
+  
     module ZZScreenRendererMethods
       include Render
       include RenderRow
@@ -678,7 +677,7 @@ module Interms
       include WriteStyle
       include AppendColor
     end
-
+  
     include ZZScreenRendererMethods
   end
 
@@ -1474,8 +1473,8 @@ module Interms
         @lines.map(&.text).join("\n")
       end
     end
-    
   end
+
   class TerminalMode
     @saved_state : String? = nil
     
@@ -1545,6 +1544,4 @@ module Interms
       @io.print("\r\n")
     end
   end
-
-
 end
