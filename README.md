@@ -88,13 +88,14 @@ accessor returns an independent copy of the current `Term::VT::Screen`.
 
 ### Headless terminal model
 
-Applications that only need to interpret terminal output can use the
-headless entry point without requiring the session manager or opening a PTY:
+Applications that only need to interpret terminal output can use
+`Interms::Terminal` without creating an `Interms::Session` or starting the
+frontend. It shares the same public entry point as the rest of the library:
 
 ~~~crystal
-require "interms/terminal"
+require "interms"
 
-terminal = IntermsTerminal::Terminal.new(
+terminal = Interms::Terminal.new(
   rows: 24,
   columns: 80,
   scrollback: 10_000
@@ -213,5 +214,5 @@ substantial memory.
   parsed into its own `Term::VT::Screen`.
 - `Interms::Frontend` owns the outer terminal's raw mode, hotkeys, display,
   and resize detection. It does not own the sessions.
-- The headless `IntermsTerminal::Terminal` model can be used without creating
+- The headless `Interms::Terminal` model can be used without creating
   an `Interms::Session` or starting the frontend.
