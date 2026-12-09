@@ -59,7 +59,7 @@ dependencies:
     branch: main
 ~~~
 
-Then use the library:
+Then use the session manager:
 
 ~~~crystal
 require "interms"
@@ -70,10 +70,6 @@ manager.add("shell", shell: :bash, cwd: Dir.current)
 manager.add("builder", shell: :bash, cwd: "/mnt/shared/grml-live-build")
 manager.add("monitor", command: ["htop"])
 manager.add("editor", command: ["nvim", "/etc/hosts"])
-
-# Or register a PTY::Session that the application configured itself.
-pty = PTY::Session.new(:bash, rows: 40, columns: 120, cwd: Dir.current)
-manager.add("custom", pty)
 
 manager.on_output do |session, chunk|
   # Receive sanitized display output from any session.
@@ -86,19 +82,76 @@ manager.next_session
 manager.stop
 ~~~
 
-`Manager#add` creates a session. `Manager#start` starts all configured
-sessions; sessions added afterward start immediately. The manager owns session
-lifecycle and forwards input to the active session. `on_output` receives
-(`Session, String`) pairs from the corresponding session's PTY reader fiber.
-Internal prompt and exit markers are removed before callbacks, screen updates,
-and transcript storage, and each shell prompt is displayed as `$ `. The public
-`Session#screen` accessor returns an independent copy of the current
-`Term::VT::Screen`. Use `on_switch` to observe active-session changes.
+The lower-level `Interms::Session` abstraction also supports applications
+that need to manage a PTY session directly. The public `Session#screen`
+accessor returns an independent copy of the current `Term::VT::Screen`.
 
-The lower-level `Interms::Session` abstraction is also public when an
-application needs to manage a PTY session directly. Construct one with shell
-options, or wrap an existing `PTY::Session` and register it with `Manager#add`.
-Access the underlying object through `Interms::Session#pty`.
+### Headless terminal model
+
+Applications that only need to interpret terminal output can use
+`Interms::Terminal` without creating an `Interms::Session` or starting the
+frontend. It shares the same public entry point as the rest of the library:
+
+~~~crystal
+require "interms"
+
+terminal = Interms::Terminal.new(
+  rows: 24,
+  columns: 80,
+  scrollback: 10_000
+)
+terminal.feed(output_chunk)
+
+snapshot = terminal.snapshot
+snapshot.lines.each do |line|
+  puts line.render(0, 80)
+end
+~~~
+
+`feed` accepts strings or byte slices and retains parser state between chunks.
+The terminal interprets cursor movement, carriage returns, line erasure, SGR
+styles, and the VT controls supported by `term-vt`. `snapshot` provides copied
+styled cells, display widths, cursor position, and unsupported-sequence
+diagnostics. Each line can be clipped by display column and rendered as safe
+SGR text for embedding in another TUI; child cursor, erase, and OSC sequences
+are never copied to the host terminal. `resize` changes the emulated producer
+geometry, while `reset` clears the model but retains its configuration.
+
+Scrollback rows are exposed as plain text by the current `term-vt` API, so
+their cell styles are not retained in snapshots; visible-screen rows preserve
+their full cell styles. Grapheme clusters such as ZWJ emoji remain subject to
+the documented `term-vt` limitation.
+
+## Composing multi-view TUIs
+
+A manager can also compose an application from independent foreground TUI
+processes. Register each view as a named command session, then use the same
+manager and frontend to own their lifecycles, terminal screens, input routing,
+and navigation:
+
+~~~crystal
+require "interms"
+
+manager = Interms::Manager.new(rows: 40, columns: 120)
+manager.add("transcript", command: ["myapp.view.transcript"])
+manager.add("list", command: ["myapp.view.list"])
+manager.add("help", command: ["myapp.view.help"])
+
+Interms::Frontend.new(manager).run
+~~~
+
+Each command is launched as an argv array in its own PTY; it is not evaluated
+as shell syntax. Each process owns its view state and renders to its own
+terminal screen. All configured views start when the manager starts, and
+inactive views continue running and retain their screens. Input is forwarded
+to the selected view. The frontend provides session navigation and resizes all
+managed views when the outer terminal changes size.
+
+This is useful when views have different responsibilities or dependencies:
+they can be built, tested, and replaced independently without each
+application reimplementing terminal switching and process lifecycle
+management. The manager does not own application data distribution; each
+view should subscribe to its own source or to an appropriate broadcast stream.
 
 ## Acceptance tests
 
@@ -146,8 +199,7 @@ It implements a documented VT/ANSI subset, not every xterm extension or every
 terminal protocol. Applications relying on unsupported sequences (for example,
 left/right margins, rectangle operations or advanced locator modes) may still
 need additional emulator support. The raw output transcript remains available
-through `Session#output` for diagnostics, but the frontend no longer uses it to
-reconstruct the display.
+through `Session#output` for diagnostics.
 
 The output transcript is currently retained in memory for the lifetime of
 each session. Long-running sessions with large output can therefore consume
@@ -162,13 +214,5 @@ substantial memory.
   parsed into its own `Term::VT::Screen`.
 - `Interms::Frontend` owns the outer terminal's raw mode, hotkeys, display,
   and resize detection. It does not own the sessions.
-- The library can be used without loading or starting the interactive
-  frontend.
-
-Run specs with:
-
-~~~sh
-bundle exec rake
-crystal spec
-bundle exec rspec
-~~~
+- The headless `Interms::Terminal` model can be used without creating
+  an `Interms::Session` or starting the frontend.
