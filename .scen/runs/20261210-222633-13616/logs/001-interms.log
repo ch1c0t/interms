@@ -1,0 +1,42 @@
+SCENARIO  Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+STEP  start the actual Interms CLI in a pseudo-terminal
+PASS  start the actual Interms CLI in a pseudo-terminal (0.34s)
+STEP  execute a command in the initial shell
+PASS  execute a command in the initial shell (0.12s)
+STEP  create a second shell with Ctrl+Space then c
+PASS  create a second shell with Ctrl+Space then c (0.33s)
+STEP  open the session list and verify aligned rows
+PASS  open the session list and verify aligned rows (0.14s)
+STEP  open and close the help screen
+PASS  open and close the help screen (0.13s)
+STEP  switch to the previous shell and verify output is retained
+PASS  switch to the previous shell and verify output is retained (0.12s)
+STEP  switch to the next shell and verify output is retained
+PASS  switch to the next shell and verify output is retained (0.12s)
+STEP  propagate a terminal resize to the active shell PTY
+PASS  propagate a terminal resize to the active shell PTY (0.13s)
+STEP  close the active shell and return to the first session
+PASS  close the active shell and return to the first session (0.25s)
+STEP  quit Interms and wait for its PTY process to exit
+PASS  quit Interms and wait for its PTY process to exit (0.12s)
+PASS      Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+SCENARIO  Interms interactive acceptance runs a terminal program as the initial session
+STEP  start an argv-based TUI process
+PASS  start an argv-based TUI process (0.13s)
+STEP  forward keyboard input and observe the program exit
+PASS  forward keyboard input and observe the program exit (0.12s)
+STEP  create a shell after the terminal program exits
+PASS  create a shell after the terminal program exits (0.12s)
+STEP  quit Interms after the program session has exited
+PASS  quit Interms after the program session has exited (0.12s)
+PASS      Interms interactive acceptance runs a terminal program as the initial session
+SCENARIO  Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell
+STEP  prepare an isolated XDG-style Zsh configuration
+PASS  prepare an isolated XDG-style Zsh configuration (0.02s)
+STEP  start Interms with Zsh and inspect its ZLE binding
+PASS  start Interms with Zsh and inspect its ZLE binding (0.90s)
+STEP  create a second Zsh shell and invoke the same binding
+PASS  create a second Zsh shell and invoke the same binding (0.02s)
+STEP  quit the Zsh sessions
+PASS  quit the Zsh sessions (0.12s)
+PASS      Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell

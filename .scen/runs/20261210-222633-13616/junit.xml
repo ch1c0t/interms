@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="scen" tests="3" failures="0" errors="0" skipped="0" time="18.102">
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance starts, switches, resizes, and closes shell sessions" time="9.872">
+  </testcase>
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance runs a terminal program as the initial session" time="3.736">
+  </testcase>
+  <testcase classname="scen/interms.scen.rb" name="Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell" time="4.286">
+  </testcase>
+</testsuite>
