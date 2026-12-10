@@ -1,6 +1,0 @@
-$ printf 'INTERMS_ZSH_VERSION=%s\nINTERMS_USER_ZDOTDIR=%s\n' "$ZSH_VERSION" "$INTERMS_USER_ZDOTDIR";
- bindkey -M emacs '\em'
-INTERMS_ZSH_VERSION=5.9
-INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh
-"^[m" undefined-key
-$

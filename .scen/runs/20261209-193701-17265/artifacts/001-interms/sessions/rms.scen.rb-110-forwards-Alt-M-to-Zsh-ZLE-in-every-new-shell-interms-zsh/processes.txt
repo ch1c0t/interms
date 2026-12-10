@@ -1,4 +1,0 @@
-PID 18455   PPID 2148    Ssl+     00:10 interms
-  PID 18487   PPID 18455   Ss       00:10 sh
-    PID 18489   PPID 18487   S        00:10 sh
-      PID 18495   PPID 18489   S+       00:10 zsh

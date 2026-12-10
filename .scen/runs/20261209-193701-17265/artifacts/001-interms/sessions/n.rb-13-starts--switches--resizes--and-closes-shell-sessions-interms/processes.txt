@@ -1,4 +1,0 @@
-PID 17273   PPID 2148    Ssl+     00:06 interms
-  PID 17313   PPID 17273   Ss       00:06 sh
-    PID 17315   PPID 17313   S        00:06 sh
-      PID 17317   PPID 17315   S+       00:06 zsh
