@@ -1,0 +1,71 @@
+{
+  "root_pid": 7291,
+  "pane_tty": "/dev/pts/10",
+  "processes": [
+    {
+      "pid": 7291,
+      "ppid": 2272,
+      "state": "Ssl+",
+      "elapsed": "00:10",
+      "command": "interms",
+      "depth": 0,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/home/om/sources/crystal/interms/bin/interms",
+      "stdio": {
+        "0": "/dev/pts/10",
+        "1": "/dev/pts/10",
+        "2": "/tmp/interms-zsh-home20261210-6566-xikm7x/interms.stderr"
+      },
+      "stdio_connected_to_pane_tty": true
+    },
+    {
+      "pid": 7323,
+      "ppid": 7291,
+      "state": "Ss",
+      "elapsed": "00:10",
+      "command": "sh",
+      "depth": 1,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/11",
+        "1": "/dev/pts/11",
+        "2": "/dev/pts/11"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 7325,
+      "ppid": 7323,
+      "state": "S",
+      "elapsed": "00:10",
+      "command": "sh",
+      "depth": 2,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/11",
+        "1": "/dev/pts/11",
+        "2": "/dev/pts/11"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 7327,
+      "ppid": 7325,
+      "state": "S+",
+      "elapsed": "00:10",
+      "command": "zsh",
+      "depth": 3,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/zsh",
+      "stdio": {
+        "0": "/dev/pts/11",
+        "1": "/dev/pts/11",
+        "2": "/dev/pts/11"
+      },
+      "stdio_connected_to_pane_tty": false
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,74 @@
+SCENARIO  Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+STEP  start the actual Interms CLI in a pseudo-terminal
+FAIL  start the actual Interms CLI in a pseudo-terminal (5.10s): condition was not met
+FAIL      Interms interactive acceptance starts, switches, resizes, and closes shell sessions: condition was not met
+SCENARIO  Interms interactive acceptance runs a terminal program as the initial session
+STEP  start an argv-based TUI process
+FAIL  start an argv-based TUI process (5.16s): Expected terminal interms-program to show "INTERMS_TUI_READY".
+Terminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/tty-state.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/pane.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json
+FAIL      Interms interactive acceptance runs a terminal program as the initial session: Expected terminal interms-program to show "INTERMS_TUI_READY".
+Terminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/tty-state.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/pane.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json
+SCENARIO  Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell
+STEP  prepare an isolated XDG-style Zsh configuration
+PASS  prepare an isolated XDG-style Zsh configuration (0.02s)
+STEP  start Interms with Zsh and inspect its ZLE binding
+FAIL  start Interms with Zsh and inspect its ZLE binding (10.11s): Expected terminal interms-zsh to show "$ ".
+Terminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json
+Interms stderr:
+
+compaudit:
+FAIL      Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell: Expected terminal interms-zsh to show "$ ".
+Terminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json
+Interms stderr:
+
+compaudit:
+
+Failure: Interms interactive acceptance starts, switches, resizes, and closes shell sessions
+Timeout::Error: condition was not met
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:140:in 'block in Scen::TUI::Session#wait_until'
+  <internal:kernel>:168:in 'Kernel#loop'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:138:in 'Scen::TUI::Session#wait_until'
+  /home/om/sources/crystal/interms/scen/interms.scen.rb:17:in 'block (3 levels) in <top (required)>'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Array#each'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+
+Failure: Interms interactive acceptance runs a terminal program as the initial session
+Scen::TUI::ExpectationError: Expected terminal interms-program to show "INTERMS_TUI_READY".
+Terminal artifacts: sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.raw.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/alternate-screen.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/scrollback.ansi.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/processes.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/tty-state.txt, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/pane.json, sessions/ms.scen.rb-82-runs-a-terminal-program-as-the-initial-session-interms-program/metadata.json
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:290:in 'Scen::TUI::Session#expect_terminal_condition'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:129:in 'Scen::TUI::Session#expect_visible'
+  /home/om/sources/crystal/interms/scen/interms.scen.rb:90:in 'block (3 levels) in <top (required)>'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Array#each'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+
+Failure: Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell
+RuntimeError: Expected terminal interms-zsh to show "$ ".
+Terminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json
+Interms stderr:
+
+compaudit:
+  /home/om/sources/crystal/interms/scen/interms.scen.rb:151:in 'block (3 levels) in <top (required)>'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Array#each'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'
+  /home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'

@@ -1,0 +1,17 @@
+Pane PID: 6945; TTY: /dev/pts/10
+PID 6945    PPID 2272    Ssl+     00:05 interms
+  cwd: /home/om/sources/crystal/interms
+  executable: /home/om/sources/crystal/interms/bin/interms
+  stdio: 0=/dev/pts/10 1=/dev/pts/10 2=/dev/pts/10; attached_to_pane_tty=true
+  PID 6976    PPID 6945    Ss       00:05 sh
+    cwd: /home/om/sources/crystal/interms
+    executable: /usr/bin/dash
+    stdio: 0=/dev/pts/12 1=/dev/pts/12 2=/dev/pts/12; attached_to_pane_tty=false
+    PID 6982    PPID 6976    S+       00:05 sh
+      cwd: /home/om/sources/crystal/interms
+      executable: /usr/bin/dash
+      stdio: 0=/dev/pts/12 1=/dev/pts/12 2=/dev/pts/12; attached_to_pane_tty=false
+      PID 6983    PPID 6982    S+       00:05 sh
+        cwd: /home/om/sources/crystal/interms
+        executable: /usr/bin/dash
+        stdio: 0=/dev/pts/12 1=/dev/pts/12 2=/dev/pts/12; attached_to_pane_tty=false

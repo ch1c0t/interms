@@ -1,0 +1,17 @@
+Pane PID: 7291; TTY: /dev/pts/10
+PID 7291    PPID 2272    Ssl+     00:10 interms
+  cwd: /home/om/sources/crystal/interms
+  executable: /home/om/sources/crystal/interms/bin/interms
+  stdio: 0=/dev/pts/10 1=/dev/pts/10 2=/tmp/interms-zsh-home20261210-6566-xikm7x/interms.stderr; attached_to_pane_tty=true
+  PID 7323    PPID 7291    Ss       00:10 sh
+    cwd: /home/om/sources/crystal/interms
+    executable: /usr/bin/dash
+    stdio: 0=/dev/pts/11 1=/dev/pts/11 2=/dev/pts/11; attached_to_pane_tty=false
+    PID 7325    PPID 7323    S        00:10 sh
+      cwd: /home/om/sources/crystal/interms
+      executable: /usr/bin/dash
+      stdio: 0=/dev/pts/11 1=/dev/pts/11 2=/dev/pts/11; attached_to_pane_tty=false
+      PID 7327    PPID 7325    S+       00:10 zsh
+        cwd: /home/om/sources/crystal/interms
+        executable: /usr/bin/zsh
+        stdio: 0=/dev/pts/11 1=/dev/pts/11 2=/dev/pts/11; attached_to_pane_tty=false
