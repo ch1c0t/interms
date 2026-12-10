@@ -1,0 +1,71 @@
+{
+  "root_pid": 5623,
+  "pane_tty": "/dev/pts/6",
+  "processes": [
+    {
+      "pid": 5623,
+      "ppid": 2317,
+      "state": "Ssl+",
+      "elapsed": "00:05",
+      "command": "interms",
+      "depth": 0,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/home/om/sources/crystal/interms/bin/interms",
+      "stdio": {
+        "0": "/dev/pts/6",
+        "1": "/dev/pts/6",
+        "2": "/dev/pts/6"
+      },
+      "stdio_connected_to_pane_tty": true
+    },
+    {
+      "pid": 5655,
+      "ppid": 5623,
+      "state": "Ss",
+      "elapsed": "00:05",
+      "command": "sh",
+      "depth": 1,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/8",
+        "1": "/dev/pts/8",
+        "2": "/dev/pts/8"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 5657,
+      "ppid": 5655,
+      "state": "S+",
+      "elapsed": "00:05",
+      "command": "sh",
+      "depth": 2,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/8",
+        "1": "/dev/pts/8",
+        "2": "/dev/pts/8"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 5658,
+      "ppid": 5657,
+      "state": "S+",
+      "elapsed": "00:05",
+      "command": "sh",
+      "depth": 3,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/8",
+        "1": "/dev/pts/8",
+        "2": "/dev/pts/8"
+      },
+      "stdio_connected_to_pane_tty": false
+    }
+  ],
+  "error": null
+}
