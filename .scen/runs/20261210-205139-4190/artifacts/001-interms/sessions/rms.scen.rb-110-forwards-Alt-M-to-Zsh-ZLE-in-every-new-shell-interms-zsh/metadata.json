@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "captured_at": "2026-12-10T20:51:47.802937Z",
+  "session": "interms-zsh",
+  "terminal": {
+    "columns": 100,
+    "rows": 32
+  },
+  "expectation": {
+    "type": "visible",
+    "expected": [
+      "INTERMS_ZSH_VERSION=",
+      "INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh",
+      "interms_test_widget"
+    ],
+    "actual": "$ printf 'INTERMS_ZSH_VERSION=%s\\nINTERMS_USER_ZDOTDIR=%s\\n' \"$ZSH_VERSION\" \"$INTERMS_USER_ZDOTDIR\";\n bindkey -M emacs '\\em'                                                                             \nINTERMS_ZSH_VERSION=5.9                                                                             \nINTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh                          \n\"^[m\" undefined-key                                                                                 \n$                                                                                                   \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n"
+  },
+  "process_alive": true,
+  "cwd": "/home/om/sources/crystal/interms",
+  "executable": "/bin/sh",
+  "environment_keys": [
+    "HOME",
+    "XDG_CONFIG_HOME"
+  ],
+  "diagnostic_environment": {
+    "TERM": "tmux-256color",
+    "SHELL": "/bin/zsh",
+    "TERM_PROGRAM": "tmux",
+    "LANG": "en_US.UTF-8",
+    "HOME": "/tmp/interms-zsh-home20261210-4192-vj79x8",
+    "XDG_CONFIG_HOME": "/tmp/interms-zsh-home20261210-4192-vj79x8/.config"
+  },
+  "pane": {
+    "pid": 4766,
+    "tty": "/dev/pts/6",
+    "current_command": "./bin/interms",
+    "dead": false,
+    "exit_status": null,
+    "current_path": "/home/om/sources/crystal/interms",
+    "width": 100,
+    "height": 32,
+    "alternate_screen_active": true
+  },
+  "process_tree": {
+    "process_count": 4,
+    "pane_tty": "/dev/pts/6",
+    "processes_attached_to_pane_tty": 1
+  },
+  "pty_output_capture": {
+    "enabled": false,
+    "error": null,
+    "bytes": null
+  },
+  "captures": {
+    "screen.txt": {
+      "empty": false,
+      "bytes": 245
+    },
+    "screen.raw.txt": {
+      "empty": false,
+      "bytes": 3232
+    },
+    "screen.ansi.txt": {
+      "empty": false,
+      "bytes": 3232
+    },
+    "alternate-screen.txt": {
+      "empty": true,
+      "bytes": 32
+    },
+    "alternate-screen.ansi.txt": {
+      "empty": true,
+      "bytes": 32
+    },
+    "scrollback.txt": {
+      "empty": false,
+      "bytes": 3232
+    },
+    "scrollback.ansi.txt": {
+      "empty": false,
+      "bytes": 3232
+    },
+    "processes.json": {
+      "empty": false,
+      "bytes": 1691
+    },
+    "processes.txt": {
+      "empty": false,
+      "bytes": 909
+    },
+    "tty-state.txt": {
+      "empty": false,
+      "bytes": 626
+    }
+  }
+}

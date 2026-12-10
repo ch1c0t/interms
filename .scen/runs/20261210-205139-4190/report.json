@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "run": {
+    "id": "20261210-205139-4190",
+    "status": "failed",
+    "started_at": "2026-12-10T20:51:39.288030Z",
+    "finished_at": "2026-12-10T20:51:47.841122Z",
+    "duration_ms": 8553,
+    "scen_version": "0.1.0",
+    "ruby_version": "3.4.10",
+    "platform": "x86_64-linux"
+  },
+  "summary": {
+    "files": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    },
+    "scenarios": {
+      "total": 3,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    },
+    "steps": {
+      "total": 18,
+      "passed": 15,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 2,
+      "timed_out": 0,
+      "interrupted": 0,
+      "error": 0
+    }
+  },
+  "files": [
+    {
+      "path": "scen/interms.scen.rb",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 8533,
+      "started_at": "2026-12-10T20:51:39.288379Z",
+      "finished_at": "2026-12-10T20:51:47.821203Z",
+      "error": null,
+      "log": "logs/001-interms.log",
+      "events": "events/001-interms.jsonl",
+      "artifacts_directory": "artifacts/001-interms",
+      "scenarios": [
+        {
+          "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+          "description": "Interms interactive acceptance starts, switches, resizes, and closes shell sessions",
+          "status": "passed",
+          "duration_ms": 1286,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 13
+          },
+          "started_at": "2026-12-10T20:51:39.666505Z",
+          "finished_at": "2026-12-10T20:51:40.952280Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-1",
+              "description": "start the actual Interms CLI in a pseudo-terminal",
+              "status": "passed",
+              "duration_ms": 336,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 14
+              },
+              "started_at": "2026-12-10T20:51:39.666687Z",
+              "finished_at": "2026-12-10T20:51:40.002633Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-2",
+              "description": "execute a command in the initial shell",
+              "status": "passed",
+              "duration_ms": 113,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 20
+              },
+              "started_at": "2026-12-10T20:51:40.002778Z",
+              "finished_at": "2026-12-10T20:51:40.116028Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-3",
+              "description": "create a second shell with Ctrl+Space then c",
+              "status": "passed",
+              "duration_ms": 324,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 25
+              },
+              "started_at": "2026-12-10T20:51:40.116071Z",
+              "finished_at": "2026-12-10T20:51:40.440395Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-4",
+              "description": "open the session list and verify aligned rows",
+              "status": "passed",
+              "duration_ms": 15,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 31
+              },
+              "started_at": "2026-12-10T20:51:40.440438Z",
+              "finished_at": "2026-12-10T20:51:40.455261Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-5",
+              "description": "open and close the help screen",
+              "status": "passed",
+              "duration_ms": 17,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 43
+              },
+              "started_at": "2026-12-10T20:51:40.455297Z",
+              "finished_at": "2026-12-10T20:51:40.472776Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-6",
+              "description": "switch to the previous shell and verify output is retained",
+              "status": "passed",
+              "duration_ms": 8,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 50
+              },
+              "started_at": "2026-12-10T20:51:40.472821Z",
+              "finished_at": "2026-12-10T20:51:40.481103Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-7",
+              "description": "switch to the next shell and verify output is retained",
+              "status": "passed",
+              "duration_ms": 5,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 56
+              },
+              "started_at": "2026-12-10T20:51:40.481140Z",
+              "finished_at": "2026-12-10T20:51:40.486618Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-8",
+              "description": "propagate a terminal resize to the active shell PTY",
+              "status": "passed",
+              "duration_ms": 114,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 61
+              },
+              "started_at": "2026-12-10T20:51:40.486648Z",
+              "finished_at": "2026-12-10T20:51:40.601029Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-9",
+              "description": "close the active shell and return to the first session",
+              "status": "passed",
+              "duration_ms": 232,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 67
+              },
+              "started_at": "2026-12-10T20:51:40.601081Z",
+              "finished_at": "2026-12-10T20:51:40.832826Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions.step-10",
+              "description": "quit Interms and wait for its PTY process to exit",
+              "status": "passed",
+              "duration_ms": 112,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 77
+              },
+              "started_at": "2026-12-10T20:51:40.832890Z",
+              "finished_at": "2026-12-10T20:51:40.945249Z",
+              "error": null
+            }
+          ],
+          "error": null,
+          "activity": [
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "tui_started",
+              "timestamp": "2026-12-10T20:51:39.686425Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "executable": "./bin/interms",
+              "command_type": "argv",
+              "argument_count": 0,
+              "cwd": "/home/om/sources/crystal/interms",
+              "columns": 100,
+              "rows": 32,
+              "environment_keys": []
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:40.005544Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "characters": 32
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.008508Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.008579Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.115973Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 107,
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.120230Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "c"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:40.122818Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "characters": 33
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.125349Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.125385Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.440341Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 315,
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.443029Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "l"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.443061Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "AVAILABLE SESSIONS",
+                "shell",
+                "shell-2"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.445558Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 2,
+              "expected": [
+                "AVAILABLE SESSIONS",
+                "shell",
+                "shell-2"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.452445Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Escape"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.452490Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.455228Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.458044Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "?"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.458078Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS HOTKEYS",
+                "Ctrl+Space, l",
+                "Ctrl+Space, c"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.461111Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS HOTKEYS",
+                "Ctrl+Space, l",
+                "Ctrl+Space, c"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.470034Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Escape"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.470102Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.472750Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.475922Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "p"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.475955Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.478490Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.478517Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "not_visible",
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.481073Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "not_visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.483759Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "n"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.483789Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.486583Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "INTERMS_SECOND_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "terminal_resized",
+              "timestamp": "2026-12-10T20:51:40.489703Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "columns": 120,
+              "rows": 40
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:40.492311Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "characters": 83
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.495220Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.495260Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_RESIZED"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.600914Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 106,
+              "expected": [
+                "INTERMS_RESIZED"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.604787Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "x"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.604847Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.712668Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 108,
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.715301Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "l"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.715348Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "AVAILABLE SESSIONS",
+                "shell"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.717904Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 3,
+              "expected": [
+                "AVAILABLE SESSIONS",
+                "shell"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.717947Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "not_visible",
+              "expected": [
+                "shell-2"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.721550Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "not_visible",
+              "duration_ms": 4,
+              "expected": [
+                "shell-2"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.725150Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "Escape"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.725197Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:40.832774Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "expectation": "visible",
+              "duration_ms": 108,
+              "expected": [
+                "INTERMS_FIRST_SESSION"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:40.837169Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:13:starts, switches, resizes, and closes shell sessions",
+              "session": "interms",
+              "keys": [
+                "C-Space",
+                "q"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+          "description": "Interms interactive acceptance runs a terminal program as the initial session",
+          "status": "passed",
+          "duration_ms": 380,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 82
+          },
+          "started_at": "2026-12-10T20:51:40.952460Z",
+          "finished_at": "2026-12-10T20:51:41.332430Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-1",
+              "description": "start an argv-based TUI process",
+              "status": "passed",
+              "duration_ms": 130,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 83
+              },
+              "started_at": "2026-12-10T20:51:40.952623Z",
+              "finished_at": "2026-12-10T20:51:41.083001Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-2",
+              "description": "forward keyboard input and observe the program exit",
+              "status": "passed",
+              "duration_ms": 19,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 93
+              },
+              "started_at": "2026-12-10T20:51:41.083042Z",
+              "finished_at": "2026-12-10T20:51:41.102045Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-3",
+              "description": "create a shell after the terminal program exits",
+              "status": "passed",
+              "duration_ms": 115,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 98
+              },
+              "started_at": "2026-12-10T20:51:41.102112Z",
+              "finished_at": "2026-12-10T20:51:41.217358Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:82:runs a terminal program as the initial session.step-4",
+              "description": "quit Interms after the program session has exited",
+              "status": "passed",
+              "duration_ms": 108,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 104
+              },
+              "started_at": "2026-12-10T20:51:41.217427Z",
+              "finished_at": "2026-12-10T20:51:41.325890Z",
+              "error": null
+            }
+          ],
+          "error": null,
+          "activity": [
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "tui_started",
+              "timestamp": "2026-12-10T20:51:40.974920Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "executable": "./bin/interms",
+              "command_type": "argv",
+              "argument_count": 6,
+              "cwd": "/home/om/sources/crystal/interms",
+              "columns": 100,
+              "rows": 32,
+              "environment_keys": []
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:40.974984Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_TUI_READY"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:41.082959Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "duration_ms": 108,
+              "expected": [
+                "INTERMS_TUI_READY"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:41.086571Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "characters": 1
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:41.091311Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:41.091388Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_TUI_KEY=q"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:41.101887Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "duration_ms": 10,
+              "expected": [
+                "INTERMS_TUI_KEY=q"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:41.104943Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "keys": [
+                "C-Space",
+                "c"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:41.107696Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "characters": 38
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:41.110493Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:41.110567Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_SHELL_AFTER_PROGRAM"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:41.217274Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "expectation": "visible",
+              "duration_ms": 107,
+              "expected": [
+                "INTERMS_SHELL_AFTER_PROGRAM"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:41.220148Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:82:runs a terminal program as the initial session",
+              "session": "interms-program",
+              "keys": [
+                "C-Space",
+                "q"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+          "description": "Interms interactive acceptance forwards Alt+M to Zsh ZLE in every new shell",
+          "status": "failed",
+          "duration_ms": 6478,
+          "source_location": {
+            "path": "scen/interms.scen.rb",
+            "line": 110
+          },
+          "started_at": "2026-12-10T20:51:41.332583Z",
+          "finished_at": "2026-12-10T20:51:47.810546Z",
+          "steps": [
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-1",
+              "description": "prepare an isolated XDG-style Zsh configuration",
+              "status": "passed",
+              "duration_ms": 17,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 111
+              },
+              "started_at": "2026-12-10T20:51:41.332739Z",
+              "finished_at": "2026-12-10T20:51:41.349488Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-2",
+              "description": "start Interms with Zsh and inspect its ZLE binding",
+              "status": "failed",
+              "duration_ms": 6454,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 137
+              },
+              "started_at": "2026-12-10T20:51:41.349585Z",
+              "finished_at": "2026-12-10T20:51:47.803871Z",
+              "error": {
+                "class": "Scen::TUI::ExpectationError",
+                "message": "Expected terminal interms-zsh to show \"interms_test_widget\".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+                "backtrace": [
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:290:in 'Scen::TUI::Session#expect_terminal_condition'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:129:in 'Scen::TUI::Session#expect_visible'",
+                  "/home/om/sources/crystal/interms/scen/interms.scen.rb:158:in 'block (3 levels) in <top (required)>'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+                  "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+                  "-e:1:in '<main>'"
+                ],
+                "failure_kind": "expectation_timeout",
+                "expectation": {
+                  "type": "visible",
+                  "expected": [
+                    "INTERMS_ZSH_VERSION=",
+                    "INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh",
+                    "interms_test_widget"
+                  ],
+                  "actual": "$ printf 'INTERMS_ZSH_VERSION=%s\\nINTERMS_USER_ZDOTDIR=%s\\n' \"$ZSH_VERSION\" \"$INTERMS_USER_ZDOTDIR\";\n bindkey -M emacs '\\em'                                                                             \nINTERMS_ZSH_VERSION=5.9                                                                             \nINTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh                          \n\"^[m\" undefined-key                                                                                 \n$                                                                                                   \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n",
+                  "timeout_ms": 5000
+                },
+                "session": "interms-zsh",
+                "process_alive": true,
+                "pane": {
+                  "pid": 4766,
+                  "tty": "/dev/pts/6",
+                  "current_command": "./bin/interms",
+                  "dead": false,
+                  "exit_status": null,
+                  "current_path": "/home/om/sources/crystal/interms",
+                  "width": 100,
+                  "height": 32,
+                  "alternate_screen_active": true
+                },
+                "artifacts": [
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt",
+                    "description": "screen",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt",
+                    "description": "screen raw",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt",
+                    "description": "screen ansi",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt",
+                    "description": "alternate screen",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt",
+                    "description": "alternate screen ansi",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt",
+                    "description": "scrollback",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt",
+                    "description": "scrollback ansi",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json",
+                    "description": "processes",
+                    "media_type": "application/json"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt",
+                    "description": "processes",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt",
+                    "description": "tty state",
+                    "media_type": "text/plain"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json",
+                    "description": "pane",
+                    "media_type": "application/json"
+                  },
+                  {
+                    "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+                    "description": "metadata",
+                    "media_type": "application/json"
+                  }
+                ],
+                "cause": {
+                  "class": "Timeout::Error",
+                  "message": "condition was not met"
+                }
+              }
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-3",
+              "description": "create a second Zsh shell and invoke the same binding",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 163
+              },
+              "started_at": null,
+              "finished_at": "2026-12-10T20:51:47.804492Z",
+              "error": null
+            },
+            {
+              "id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell.step-4",
+              "description": "quit the Zsh sessions",
+              "status": "skipped",
+              "duration_ms": 0,
+              "source_location": {
+                "path": "scen/interms.scen.rb",
+                "line": 169
+              },
+              "started_at": null,
+              "finished_at": "2026-12-10T20:51:47.804518Z",
+              "error": null
+            }
+          ],
+          "error": {
+            "class": "Scen::TUI::ExpectationError",
+            "message": "Expected terminal interms-zsh to show \"interms_test_widget\".\nTerminal artifacts: sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json, sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+            "backtrace": [
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:290:in 'Scen::TUI::Session#expect_terminal_condition'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/tui/session.rb:129:in 'Scen::TUI::Session#expect_visible'",
+              "/home/om/sources/crystal/interms/scen/interms.scen.rb:158:in 'block (3 levels) in <top (required)>'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:28:in 'block in Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Array#each'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Enumerable#each_with_index'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec/executor.rb:16:in 'Scen::RSpec::Executor#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/bundler/gems/scen-69e6ed9254af/lib/scen/rspec.rb:33:in 'block in Scen::RSpec::DSL#scenario'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:624:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'Array#map'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'",
+              "/home/om/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'",
+              "-e:1:in '<main>'"
+            ],
+            "failure_kind": "expectation_timeout",
+            "expectation": {
+              "type": "visible",
+              "expected": [
+                "INTERMS_ZSH_VERSION=",
+                "INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh",
+                "interms_test_widget"
+              ],
+              "actual": "$ printf 'INTERMS_ZSH_VERSION=%s\\nINTERMS_USER_ZDOTDIR=%s\\n' \"$ZSH_VERSION\" \"$INTERMS_USER_ZDOTDIR\";\n bindkey -M emacs '\\em'                                                                             \nINTERMS_ZSH_VERSION=5.9                                                                             \nINTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh                          \n\"^[m\" undefined-key                                                                                 \n$                                                                                                   \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n                                                                                                    \n",
+              "timeout_ms": 5000
+            },
+            "session": "interms-zsh",
+            "process_alive": true,
+            "pane": {
+              "pid": 4766,
+              "tty": "/dev/pts/6",
+              "current_command": "./bin/interms",
+              "dead": false,
+              "exit_status": null,
+              "current_path": "/home/om/sources/crystal/interms",
+              "width": 100,
+              "height": 32,
+              "alternate_screen_active": true
+            },
+            "artifacts": [
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt",
+                "description": "screen",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt",
+                "description": "screen raw",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt",
+                "description": "screen ansi",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt",
+                "description": "alternate screen",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt",
+                "description": "alternate screen ansi",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt",
+                "description": "scrollback",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt",
+                "description": "scrollback ansi",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json",
+                "description": "processes",
+                "media_type": "application/json"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt",
+                "description": "processes",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt",
+                "description": "tty state",
+                "media_type": "text/plain"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json",
+                "description": "pane",
+                "media_type": "application/json"
+              },
+              {
+                "path": "sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+                "description": "metadata",
+                "media_type": "application/json"
+              }
+            ],
+            "cause": {
+              "class": "Timeout::Error",
+              "message": "condition was not met"
+            }
+          },
+          "activity": [
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "tui_started",
+              "timestamp": "2026-12-10T20:51:41.366124Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "executable": "/bin/sh",
+              "command_type": "argv",
+              "argument_count": 2,
+              "cwd": "/home/om/sources/crystal/interms",
+              "columns": 100,
+              "rows": 32,
+              "environment_keys": [
+                "HOME",
+                "XDG_CONFIG_HOME"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:41.366194Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "expected": [
+                "$ "
+              ],
+              "timeout_ms": 10000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:42.514719Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "duration_ms": 1149,
+              "expected": [
+                "$ "
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:42.518779Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "characters": 5
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:42.522618Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "keys": [
+                "Tab",
+                "Tab"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:42.522651Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_COMPLETION_ALPHA",
+                "INTERMS_COMPLETION_ALPINE"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_passed",
+              "timestamp": "2026-12-10T20:51:42.631015Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "duration_ms": 108,
+              "expected": [
+                "INTERMS_COMPLETION_ALPHA",
+                "INTERMS_COMPLETION_ALPINE"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:42.634322Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "keys": [
+                "C-u"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "text_typed",
+              "timestamp": "2026-12-10T20:51:42.637243Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "characters": 121
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "key_pressed",
+              "timestamp": "2026-12-10T20:51:42.645921Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "keys": [
+                "Enter"
+              ]
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_started",
+              "timestamp": "2026-12-10T20:51:42.646019Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_ZSH_VERSION=",
+                "INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh",
+                "interms_test_widget"
+              ],
+              "timeout_ms": 5000
+            },
+            {
+              "schema_version": 1,
+              "run_id": "20261210-205139-4190",
+              "event": "expectation_failed",
+              "timestamp": "2026-12-10T20:51:47.803733Z",
+              "file": "scen/interms.scen.rb",
+              "scenario_id": "scen/interms.scen.rb:110:forwards Alt+M to Zsh ZLE in every new shell",
+              "session": "interms-zsh",
+              "expectation": "visible",
+              "expected": [
+                "INTERMS_ZSH_VERSION=",
+                "INTERMS_USER_ZDOTDIR=/tmp/interms-zsh-home20261210-4192-vj79x8/.config/zsh",
+                "interms_test_widget"
+              ],
+              "timeout_ms": 5000,
+              "actual_empty": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.ansi.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/alternate-screen.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/metadata.json",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/pane.json",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.json",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/processes.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.ansi.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.raw.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/screen.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.ansi.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/scrollback.txt",
+    "artifacts/001-interms/sessions/rms.scen.rb-110-forwards-Alt-M-to-Zsh-ZLE-in-every-new-shell-interms-zsh/tty-state.txt"
+  ]
+}

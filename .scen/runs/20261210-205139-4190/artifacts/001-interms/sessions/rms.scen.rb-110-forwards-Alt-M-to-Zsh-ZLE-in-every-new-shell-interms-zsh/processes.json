@@ -1,0 +1,71 @@
+{
+  "root_pid": 4766,
+  "pane_tty": "/dev/pts/6",
+  "processes": [
+    {
+      "pid": 4766,
+      "ppid": 4765,
+      "state": "Ssl+",
+      "elapsed": "00:06",
+      "command": "interms",
+      "depth": 0,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/home/om/sources/crystal/interms/bin/interms",
+      "stdio": {
+        "0": "/dev/pts/6",
+        "1": "/dev/pts/6",
+        "2": "/tmp/interms-zsh-home20261210-4192-vj79x8/interms.stderr"
+      },
+      "stdio_connected_to_pane_tty": true
+    },
+    {
+      "pid": 4794,
+      "ppid": 4766,
+      "state": "Ss",
+      "elapsed": "00:06",
+      "command": "sh",
+      "depth": 1,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/9",
+        "1": "/dev/pts/9",
+        "2": "/dev/pts/9"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 4796,
+      "ppid": 4794,
+      "state": "S",
+      "elapsed": "00:06",
+      "command": "sh",
+      "depth": 2,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/dash",
+      "stdio": {
+        "0": "/dev/pts/9",
+        "1": "/dev/pts/9",
+        "2": "/dev/pts/9"
+      },
+      "stdio_connected_to_pane_tty": false
+    },
+    {
+      "pid": 4798,
+      "ppid": 4796,
+      "state": "S+",
+      "elapsed": "00:06",
+      "command": "zsh",
+      "depth": 3,
+      "cwd": "/home/om/sources/crystal/interms",
+      "executable_path": "/usr/bin/zsh",
+      "stdio": {
+        "0": "/dev/pts/9",
+        "1": "/dev/pts/9",
+        "2": "/dev/pts/9"
+      },
+      "stdio_connected_to_pane_tty": false
+    }
+  ],
+  "error": null
+}
