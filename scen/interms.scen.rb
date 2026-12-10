@@ -12,7 +12,7 @@ RSpec.describe "Interms interactive acceptance" do
 
   scenario "starts, switches, resizes, and closes shell sessions" do
     step "start the actual Interms CLI in a pseudo-terminal" do
-      @terminal = tui(name: "interms", columns: 100, rows: 32)
+      @terminal = tui(name: "interms")
       @terminal.start([ENV.fetch("INTERMS_BIN", "./bin/interms")])
       @terminal.wait_until(timeout: 5) { !@terminal.screen.strip.empty? }
     end
@@ -81,7 +81,7 @@ RSpec.describe "Interms interactive acceptance" do
   end
   scenario "runs a terminal program as the initial session" do
     step "start an argv-based TUI process" do
-      @terminal = tui(name: "interms-program", columns: 100, rows: 32)
+      @terminal = tui(name: "interms-program")
       command = %q{printf '\033[?1049h\033[2J\033[HINTERMS_TUI_READY'; IFS= read -r key; printf '\033[?1049l\r\nINTERMS_TUI_KEY=%s\r\n' "$key"}
       @terminal.start([
         ENV.fetch("INTERMS_BIN", "./bin/interms"),
@@ -114,6 +114,8 @@ RSpec.describe "Interms interactive acceptance" do
       FileUtils.mkdir_p(zsh_config)
       File.write(File.join(@zsh_home, ".zshenv"), "ZDOTDIR=\"${XDG_CONFIG_HOME:-$HOME/.config}/zsh\"\n")
       File.write(File.join(zsh_config, ".zshrc"), <<~'ZSH')
+        # Ignore host-wide vi-mode defaults: this fixture tests the emacs map.
+        bindkey -e
         autoload -Uz compinit
         compinit -i
         function _interms_test_completion {
@@ -136,7 +138,7 @@ RSpec.describe "Interms interactive acceptance" do
 
     step "start Interms with Zsh and inspect its ZLE binding" do
       @stderr_log = File.join(@zsh_home, "interms.stderr")
-      @terminal = tui(name: "interms-zsh", columns: 100, rows: 32)
+      @terminal = tui(name: "interms-zsh")
       @terminal.start(
         ["/bin/sh", "-c", "exec ./bin/interms --shell zsh 2>#{@stderr_log}"],
         env: {
