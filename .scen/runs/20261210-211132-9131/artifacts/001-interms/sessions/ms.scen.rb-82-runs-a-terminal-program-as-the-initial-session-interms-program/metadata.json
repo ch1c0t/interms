@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "captured_at": "2026-12-10T21:11:43.500923Z",
+  "session": "interms-program",
+  "terminal": {
+    "columns": 100,
+    "rows": 32
+  },
+  "expectation": {
+    "type": "visible",
+    "expected": [
+      "INTERMS_TUI_READY"
+    ],
+    "actual": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \n"
+  },
+  "process_alive": true,
+  "cwd": "/home/om/sources/crystal/interms",
+  "executable": "./bin/interms",
+  "environment_keys": [],
+  "diagnostic_environment": {
+    "TERM": "tmux-256color",
+    "SHELL": "/bin/zsh",
+    "TERM_PROGRAM": "tmux",
+    "LANG": "en_US.UTF-8",
+    "HOME": "/home/om"
+  },
+  "pane": {
+    "pid": 9526,
+    "tty": "/dev/pts/11",
+    "current_command": "./bin/interms",
+    "dead": false,
+    "exit_status": null,
+    "current_path": "/home/om/sources/crystal/interms",
+    "width": 100,
+    "height": 32,
+    "alternate_screen_active": true
+  },
+  "process_tree": {
+    "process_count": 4,
+    "pane_tty": "/dev/pts/11",
+    "processes_attached_to_pane_tty": 1
+  },
+  "pty_output_capture": {
+    "enabled": true,
+    "error": null,
+    "bytes": 12844
+  },
+  "captures": {
+    "screen.txt": {
+      "empty": true,
+      "bytes": 0
+    },
+    "screen.raw.txt": {
+      "empty": true,
+      "bytes": 3160
+    },
+    "screen.ansi.txt": {
+      "empty": true,
+      "bytes": 3160
+    },
+    "alternate-screen.txt": {
+      "empty": true,
+      "bytes": 38
+    },
+    "alternate-screen.ansi.txt": {
+      "empty": true,
+      "bytes": 38
+    },
+    "scrollback.txt": {
+      "empty": true,
+      "bytes": 3160
+    },
+    "scrollback.ansi.txt": {
+      "empty": true,
+      "bytes": 3160
+    },
+    "pty-output.txt": {
+      "empty": false,
+      "bytes": 12844
+    },
+    "processes.json": {
+      "empty": false,
+      "bytes": 1659
+    },
+    "processes.txt": {
+      "empty": false,
+      "bytes": 876
+    },
+    "tty-state.txt": {
+      "empty": false,
+      "bytes": 626
+    },
+    "pty-output.bin": {
+      "empty": false,
+      "bytes": 12844
+    }
+  }
+}
